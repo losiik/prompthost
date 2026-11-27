@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>PromptHost — хостинг для приложений, созданных с ИИ</title>
+  <meta name="description" content="Как опубликовать приложение из Cursor, Claude Code или Codex. PromptHost готовит хостинг из чата с ИИ. Оставьте заявку и получите 14 дней с первой публикации.">
+  <link rel="icon" href="/assets/mark.svg"><link rel="stylesheet" href="/assets/site.css"><script defer src="/assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<header class="wrap topbar">
+  <a class="brand" href="/" aria-label="PromptHost — главная"><i class="brand-mark" aria-hidden="true"></i>PromptHost</a>
+  <nav aria-label="Основная навигация"><a href="#how">Как работает</a><a href="#guides">Инструкции</a><a class="nav-access" href="#early">Ранний доступ</a></nav>
+</header>
+<main id="main">
+ <section class="wrap hero">
+  <div class="hero-copy">
+    <p class="eyebrow release"><span aria-hidden="true"></span>Готовим запуск</p>
+    <h1>Опубликуйте<br>приложение<br><em>из чата с ИИ</em></h1>
+    <p class="lead">Собрали сайт или приложение в Cursor, Claude Code или Codex? С PromptHost вы сможете попросить агента выложить проект. Он покажет стоимость хостинга, дождётся вашего подтверждения и пришлёт ссылку, которую можно отправить другим.</p>
+    <a class="button primary" href="#early">Оставить заявку</a>
+    <p class="trial"><strong>14 дней бесплатно</strong> с первой публикации для участников раннего доступа.</p>
+  </div>
+  <figure class="hero-art" aria-label="Пример публикации каталога керамики">
+   <div class="artboard" data-stage="0">
+    <div class="blueprint" aria-hidden="true"></div>
+    <div class="catalog">
+     <div class="browser-chrome"><span class="window-dots" aria-hidden="true"><b></b><b></b><b></b></span><span class="address">kruzhok.example</span></div>
+     <div class="catalog-brand"><span>Кружок<span class="studio-dot">.</span></span><small>СТУДИЯ КЕРАМИКИ</small></div>
+     <img class="catalog-img" src="/assets/ceramics.webp" width="720" height="460" alt="Керамические сосуды ручной работы в примере каталога «Кружок»" fetchpriority="high">
+     <div class="catalog-bottom"><span>Коллекция «Земля»</span><small>КАМЕННАЯ КЕРАМИКА</small></div>
+    </div>
+    <div class="agent-console">
+      <div class="console-head"><span><i class="prompt-glyph" aria-hidden="true">❯_</i> Чат с агентом</span><i class="live-glyph" aria-hidden="true"></i></div>
+      <div class="console-body"><div aria-live="polite"><p class="command"><span aria-hidden="true">›</span> <span data-command>Опубликуй мой каталог керамики</span></p><p class="reply" data-reply>Проект открыт в чате агента.</p></div><button type="button" class="demo-action" data-next>Отправить запрос</button></div>
+    </div>
+   </div>
+   <figcaption><span>Пример работы после запуска</span><div class="frame-controls" role="group" aria-label="Шаг примера"><button type="button" data-frame="0" aria-pressed="true" aria-label="Шаг 1. Запрос">1</button><button type="button" data-frame="1" aria-pressed="false" aria-label="Шаг 2. Подтверждение">2</button><button type="button" data-frame="2" aria-pressed="false" aria-label="Шаг 3. Ссылка">3</button></div></figcaption>
+  </figure>
+ </section>
+ <section id="how" class="steps-section"><div class="wrap">
+  <div class="section-head"><p class="eyebrow">Как это будет работать</p><h2>От запроса до ссылки</h2></div>
+  <ol class="step-list">
+   <li><div class="step-graphic connect" aria-hidden="true"><b>❯_</b><span class="wire"></span><i class="mini-mark"></i></div><p class="step-num">01 / Подключение</p><h3>Добавьте PromptHost</h3><p>Один раз подключите хостинг к своему агенту через MCP. Так агент получит доступ к публикации проекта.</p></li>
+   <li><div class="step-graphic approve" aria-hidden="true"><span>Опубликовать</span><svg viewBox="0 0 24 28"><path d="M2 2 21 15 12 16 8 25Z" fill="#20221f" stroke="#fff" stroke-width="2"/></svg></div><p class="step-num">02 / Подтверждение</p><h3>Попросите выложить проект</h3><p>Напишите в чате «Опубликуй моё приложение». Агент покажет стоимость размещения. Подтвердите, если она подходит.</p></li>
+   <li><div class="step-graphic link-graphic" aria-hidden="true"><span>https://</span><b>kruzhok.example</b></div><p class="step-num">03 / Публикация</p><h3>Отправьте ссылку</h3><p>PromptHost соберёт проект и выдаст адрес с HTTPS. Его можно открыть на телефоне или сразу отправить заказчику.</p></li>
+  </ol>
+ </div></section>
+ <section id="early" class="access-section"><div class="wrap access-grid">
+  <div><p class="eyebrow">Ранний доступ</p><h2>Что хотите<br>опубликовать<span>?</span></h2><p>Расскажите о проекте. Когда откроем доступ, напишем вам и поможем с первой публикацией.</p><p class="offer"><strong>14 дней</strong> бесплатного хостинга за заявку до запуска. После запуска пробный период составит 7 дней.</p></div>
+  <form id="lead-form" action="/api/leads" method="post">
+   <p class="preview-note" id="mode-note">Предпросмотр формы. Используйте вымышленный контакт.</p>
+   <label for="contact">Email или имя в Telegram</label><input id="contact" name="contact" required maxlength="160" placeholder="you@example.com или @username" aria-describedby="contact-error"><small class="error" id="contact-error"></small>
+   <label for="project">Что хотите опубликовать?</label><textarea id="project" name="project" required minlength="5" maxlength="1200" rows="3" placeholder="Например, каталог керамики, который я собрал в Cursor" aria-describedby="project-error"></textarea><small class="error" id="project-error"></small>
+   <fieldset><legend>Проект готов к публикации?</legend><div class="radio-row"><label><input type="radio" name="ready" value="yes" required> Да, готов</label><label><input type="radio" name="ready" value="no"> Ещё собираю</label></div></fieldset>
+   <label class="consent"><input type="checkbox" name="consent" value="yes" required><span>Даю <a href="/consent/">согласие на обработку данных</a> по условиям <a href="/privacy/">политики</a>.</span></label>
+   <button class="button primary" type="submit">Отправить заявку</button>
+   <p class="form-status" role="status" aria-live="polite"></p>
+  </form>
+ </div></section>
+ <section class="wrap guides-section" id="guides"><div><p class="eyebrow">Инструкции</p><h2>Подключите MCP<br>к своему агенту</h2><p>Попробуйте подключение на открытом сервере документации. Выберите среду, в которой работаете.</p></div>
+ <div class="guide-links"><a href="/guides/mcp-cursor/"><i aria-hidden="true">Cu</i><span>Cursor<small>Настройка в проекте</small></span><b aria-hidden="true">↗</b></a><a href="/guides/mcp-claude-code/"><i aria-hidden="true">Cl</i><span>Claude Code<small>Подключение из терминала</small></span><b aria-hidden="true">↗</b></a><a href="/guides/mcp-codex/"><i aria-hidden="true">Co</i><span>Codex<small>Подключение через CLI</small></span><b aria-hidden="true">↗</b></a></div>
+ </section>
+ <section class="wrap faq"><h2>Короткие ответы</h2><div>
+ <details open><summary>Сколько будет стоить хостинг?</summary><p>Цена зависит от ресурсов приложения. Агент покажет стоимость до публикации. После пробного периода в чате будет ссылка на оплату, если вы захотите продолжить размещение.</p></details>
+ <details><summary>Когда начнутся бесплатные дни?</summary><p>С первой успешной публикации проекта. У участников раннего доступа будет 14 дней, у тех, кто придёт после запуска, — 7 дней.</p></details>
+ <details><summary>Нужно покупать домен?</summary><p>Для первой публикации хватит HTTPS-адреса, который выдаст PromptHost.</p></details>
+ <details><summary>Можно оставить заявку, если проект ещё в работе?</summary><p>Да. Выберите «Ещё собираю» и расскажите, что планируете выложить.</p></details>
+ </div></section>
+</main>
+<footer class="wrap foot"><a class="brand" href="/"><i class="brand-mark" aria-hidden="true"></i>PromptHost</a><a href="/privacy/">Обработка данных</a><a href="#early">Ранний доступ</a></footer>
+</body></html>

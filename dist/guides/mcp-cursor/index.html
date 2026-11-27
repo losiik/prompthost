@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru" data-mode="preview">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Как подключить MCP к Cursor — инструкция PromptHost</title>
+  <meta name="description" content="Настройте MCP в локальном проекте Cursor. Готовый пример .cursor/mcp.json, поиск сервера в настройках и проверка инструмента в чате Agent.">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script defer src="/assets/site.js"></script>
+<link rel="canonical" href="https://prompthost-early-access.klosepsergey123.chatgpt.site/guides/mcp-cursor/">
+<meta property="og:type" content="website"><meta property="og:locale" content="ru_RU"><meta property="og:site_name" content="PromptHost">
+<meta property="og:title" content="Как подключить MCP к Cursor — инструкция PromptHost"><meta property="og:description" content="Настройте MCP в локальном проекте Cursor. Готовый пример .cursor/mcp.json, поиск сервера в настройках и проверка инструмента в чате Agent."><meta property="og:url" content="https://prompthost-early-access.klosepsergey123.chatgpt.site/guides/mcp-cursor/"><meta property="og:image" content="https://prompthost-early-access.klosepsergey123.chatgpt.site/assets/social.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="robots" content="noindex,follow"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "PromptHost", "item": "https://prompthost-early-access.klosepsergey123.chatgpt.site/"}, {"@type": "ListItem", "position": 2, "name": "Как подключить MCP к Cursor", "item": "https://prompthost-early-access.klosepsergey123.chatgpt.site/guides/mcp-cursor/"}]}</script></head>
+<body>
+  <header class="wrap topbar">
+    <a class="brand" href="/" aria-label="PromptHost, главная"><i aria-hidden="true" class="brand-mark"></i>PromptHost</a>
+    <a href="/#early">Ранний доступ</a>
+  </header>
+  <main class="wrap guide">
+    <nav class="breadcrumbs" aria-label="Путь по сайту"><a href="/#guides">Инструкции</a> <span aria-hidden="true">/</span> <span aria-current="page">Cursor</span></nav>
+    <h1>Как подключить MCP к&nbsp;Cursor</h1>
+    <p class="guide-intro">Добавьте адрес MCP-сервера в файл настроек проекта. Агент Cursor получит инструмент поиска по документации OpenAI.</p>
+    <p>Откройте папку проекта в настольном редакторе Cursor. Эта инструкция рассчитана на агента, который работает с локальной копией проекта. Для учебного примера ключ API не требуется.</p>
+    <section class="guide-step" aria-labelledby="step-1">
+      <h2 id="step-1">1. Добавьте файл настроек в проект</h2>
+      <p>В корне открытой папки создайте каталог <code>.cursor</code>, а внутри — файл <code>mcp.json</code>. Для нового файла скопируйте пример целиком. Если файл уже есть, добавьте только запись <code>openaiDeveloperDocs</code> внутрь существующего <code>mcpServers</code>.</p>
+      <div class="codebox">
+        <pre><code>{
+  "mcpServers": {
+    "openaiDeveloperDocs": {
+      "url": "https://developers.openai.com/mcp"
+    }
+  }
+}</code></pre>
+        <button type="button" data-copy aria-label="Скопировать пример JSON" aria-live="polite">Скопировать</button>
+      </div> 
+    </section>
+    <section class="guide-step" aria-labelledby="step-2">
+      <h2 id="step-2">2. Найдите сервер в редакторе</h2>
+      <p>Сохраните файл и откройте раздел управления MCP в настройках Cursor. В текущей документации этот раздел находится в <strong>Customize</strong>. Найдите <code>openaiDeveloperDocs</code> и убедитесь, что он включён. Если редактор был открыт во время изменения файла и список пуст, перезапустите Cursor и снова откройте проект.</p>
+    </section>
+    <section class="guide-step" aria-labelledby="step-3">
+      <h2 id="step-3">3. Вызовите инструмент из чата</h2>
+      <p>Откройте чат Agent в этом проекте. Если Cursor запросит разрешение на вызов инструмента поиска документации, проверьте имя сервера и подтвердите вызов.</p>
+      <blockquote>Через openaiDeveloperDocs найди в документации OpenAI, что ограничивает max_output_tokens в Responses API. Приведи ссылку на источник.</blockquote>
+      <p>Раскройте действие агента в чате. В истории должен появиться вызов инструмента <code>search_openai_docs</code> или <code>fetch_openai_doc</code>, а в ответе — ссылка на страницу документации.</p>
+    </section>
+    <section class="guide-step">
+      <h2>Если возникла ошибка</h2>
+      <details>
+        <summary>Cursor не видит новый сервер</summary>
+        <p>Проверьте путь: <code>.cursor/mcp.json</code> должен лежать в открытой папке проекта. Проверьте парные скобки и запятые в JSON. Распространённая ошибка — создать второй блок <code>mcpServers</code> рядом с первым.</p>
+      </details>
+      <details>
+        <summary>Сервер включён, но вызов заканчивается ошибкой</summary>
+        <p>Откройте панель <strong>Output</strong> и выберите <strong>MCP Logs</strong>. Проверьте адрес в сообщении о подключении. Если удалённые MCP в рабочем аккаунте ограничены, уточните доступ у администратора.</p>
+      </details>
+    </section>
+    <aside class="guide-note" aria-label="Источники и проверка">
+      <p><strong>Проверка от <time datetime="2026-11-27">27 ноября 2026 года</time>.</strong> JSON и путь для локального проекта сверены с документацией Cursor. Тестовый поиск выполнен напрямую через MCP OpenAI.</p>
+      <p><a href="https://cursor.com/docs/mcp">MCP в Cursor</a> · <a href="https://developers.openai.com/learn/docs-mcp">Пример подключения OpenAI Docs MCP</a></p>
+    </aside>
+    <footer class="guide-related">
+      <h2>Хотите публиковать проекты из чата?</h2>
+      <p>PromptHost готовит хостинг с подключением через MCP. Оставьте контакт, и мы напишем, когда можно будет опубликовать первый проект.</p>
+      <a href="/#early">Оставить заявку на ранний доступ</a>
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.env
+var/
+*.sqlite*
+qa/
+node_modules/
