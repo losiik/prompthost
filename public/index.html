@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>PromptHost — хостинг для приложений, созданных с ИИ</title>
-  <meta name="description" content="Как опубликовать приложение из Cursor, Claude Code или Codex. PromptHost готовит хостинг из чата с ИИ. Оставьте заявку и получите 14 дней с первой публикации.">
+  <meta name="description" content="PromptHost готовит хостинг сайтов, Telegram-ботов и SaaS из чата с ИИ. Ориентир для простого лендинга — 300 ₽ в месяц. За раннюю заявку — 14 дней бесплатно.">
   <link rel="icon" href="/assets/mark.svg"><link rel="stylesheet" href="/assets/site.css"><script defer src="/assets/site.js"></script>
 </head>
 <body>
@@ -18,6 +18,7 @@
     <p class="eyebrow release"><span aria-hidden="true"></span>Готовим запуск</p>
     <h1>Опубликуйте<br>приложение<br><em>из чата с ИИ</em></h1>
     <p class="lead">Собрали сайт или приложение в Cursor, Claude Code или Codex? С PromptHost вы сможете попросить агента выложить проект. Он покажет стоимость хостинга, дождётся вашего подтверждения и пришлёт ссылку, которую можно отправить другим.</p>
+    <p class="hero-price"><strong>≈ 300 ₽<small> / месяц</small></strong><span>для простого лендинга</span></p>
     <a class="button primary" href="#early">Оставить заявку</a>
     <p class="trial"><strong>14 дней бесплатно</strong> с первой публикации для участников раннего доступа.</p>
   </div>
@@ -25,14 +26,26 @@
    <div class="artboard" data-stage="0">
     <div class="blueprint" aria-hidden="true"></div>
     <div class="catalog">
-     <div class="browser-chrome"><span class="window-dots" aria-hidden="true"><b></b><b></b><b></b></span><span class="address">kruzhok.example</span></div>
+     <div class="browser-chrome"><span class="window-dots" aria-hidden="true"><b></b><b></b><b></b></span><span class="address" data-address>Локальный просмотр</span></div>
      <div class="catalog-brand"><span>Кружок<span class="studio-dot">.</span></span><small>СТУДИЯ КЕРАМИКИ</small></div>
      <img class="catalog-img" src="/assets/ceramics.webp" width="720" height="460" alt="Керамические сосуды ручной работы в примере каталога «Кружок»" fetchpriority="high">
      <div class="catalog-bottom"><span>Коллекция «Земля»</span><small>КАМЕННАЯ КЕРАМИКА</small></div>
     </div>
     <div class="agent-console">
-      <div class="console-head"><span><i class="prompt-glyph" aria-hidden="true">❯_</i> Чат с агентом</span><i class="live-glyph" aria-hidden="true"></i></div>
-      <div class="console-body"><div aria-live="polite"><p class="command"><span aria-hidden="true">›</span> <span data-command>Опубликуй мой каталог керамики</span></p><p class="reply" data-reply>Проект открыт в чате агента.</p></div><button type="button" class="demo-action" data-next>Отправить запрос</button></div>
+      <div class="console-head"><span><i class="prompt-glyph" aria-hidden="true">❯_</i> Чат с агентом</span><span data-stage-label>1 / 3 · Запрос</span></div>
+      <div class="console-body"><div aria-live="polite">
+       <div data-scene data-label="Запрос" data-action="Отправить запрос">
+        <p class="speaker">Вы</p><p class="command">Я собрал каталог керамики. Опубликуй его, чтобы я мог отправить ссылку заказчику.</p>
+       </div>
+       <div data-scene data-label="Условия" data-action="Подтвердить публикацию" hidden>
+        <p class="speaker">Агент</p><p class="command">Нашёл страницу каталога и фотографии. Размещу их на сервере и подключу HTTPS.</p>
+        <dl class="demo-terms"><div><dt>Первые 14 дней</dt><dd>0 ₽</dd></div><div><dt>Дальше, в этом примере</dt><dd>≈ 300 ₽/мес.</dd></div></dl>
+       </div>
+       <div data-scene data-label="Ссылка" data-action="Повторить пример" hidden>
+        <p class="speaker">Агент</p><p class="command">Готово! Каталог уже открывается с телефона и компьютера.</p>
+        <p class="demo-url" data-reply>https://kruzhok.example</p><p class="reply">Отправьте этот адрес заказчику. Пробный период начался с публикации.</p>
+       </div>
+      </div><button type="button" class="demo-action" data-next>Отправить запрос</button></div>
     </div>
    </div>
    <figcaption><span>Пример работы после запуска</span><div class="frame-controls" role="group" aria-label="Шаг примера"><button type="button" data-frame="0" aria-pressed="true" aria-label="Шаг 1. Запрос">1</button><button type="button" data-frame="1" aria-pressed="false" aria-label="Шаг 2. Подтверждение">2</button><button type="button" data-frame="2" aria-pressed="false" aria-label="Шаг 3. Ссылка">3</button></div></figcaption>
@@ -46,6 +59,14 @@
    <li><div class="step-graphic link-graphic" aria-hidden="true"><span>https://</span><b>kruzhok.example</b></div><p class="step-num">03 / Публикация</p><h3>Отправьте ссылку</h3><p>PromptHost соберёт проект и выдаст адрес с HTTPS. Его можно открыть на телефоне или сразу отправить заказчику.</p></li>
   </ol>
  </div></section>
+ <section id="projects" class="wrap projects-section">
+  <div class="projects-intro"><p class="eyebrow">Что можно разместить</p><h2>Сайты, боты<br> и SaaS</h2><p>PromptHost будет работать с проектом, который вы уже собрали в своём ИИ-редакторе.</p></div>
+  <dl class="project-types">
+   <div><dt>Сайты и лендинги</dt><dd>Портфолио фотографа, каталог мастерской или страница курса. Получите адрес сайта и добавьте его в профиль или рекламный пост.<small>Ориентир для простого лендинга — 300 ₽ в месяц.</small></dd></div>
+   <div><dt>Telegram-боты</dt><dd>Например, бот записи на занятия. Вы закроете ноутбук, а бот продолжит на сервере отвечать ученикам и принимать заявки.</dd></div>
+   <div><dt>SaaS и веб-приложения</dt><dd>Например, сервис учёта заказов с личными кабинетами. Команда сможет заходить через браузер и работать с общей базой заказов.</dd></div>
+  </dl>
+ </section>
  <section id="early" class="access-section"><div class="wrap access-grid">
   <div><p class="eyebrow">Ранний доступ</p><h2>Что хотите<br>опубликовать<span>?</span></h2><p>Расскажите о проекте. Когда откроем доступ, напишем вам и поможем с первой публикацией.</p><p class="offer"><strong>14 дней</strong> бесплатного хостинга за заявку до запуска. После запуска пробный период составит 7 дней.</p></div>
   <form id="lead-form" action="/api/leads" method="post">
@@ -62,7 +83,7 @@
  <div class="guide-links"><a href="/guides/mcp-cursor/"><i aria-hidden="true">Cu</i><span>Cursor<small>Настройка в проекте</small></span><b aria-hidden="true">↗</b></a><a href="/guides/mcp-claude-code/"><i aria-hidden="true">Cl</i><span>Claude Code<small>Подключение из терминала</small></span><b aria-hidden="true">↗</b></a><a href="/guides/mcp-codex/"><i aria-hidden="true">Co</i><span>Codex<small>Подключение через CLI</small></span><b aria-hidden="true">↗</b></a></div>
  </section>
  <section class="wrap faq"><h2>Короткие ответы</h2><div>
- <details open><summary>Сколько будет стоить хостинг?</summary><p>Цена зависит от ресурсов приложения. Агент покажет стоимость до публикации. После пробного периода в чате будет ссылка на оплату, если вы захотите продолжить размещение.</p></details>
+ <details open><summary>Сколько будет стоить хостинг?</summary><p>По предварительному расчёту, размещение простого лендинга обойдётся примерно в 300 ₽ в месяц. Для бота или SaaS цена зависит от памяти, нагрузки и базы данных. До публикации агент покажет цену вашего проекта и попросит подтвердить запуск.</p></details>
  <details><summary>Когда начнутся бесплатные дни?</summary><p>С первой успешной публикации проекта. У участников раннего доступа будет 14 дней, у тех, кто придёт после запуска, — 7 дней.</p></details>
  <details><summary>Нужно покупать домен?</summary><p>Для первой публикации хватит HTTPS-адреса, который выдаст PromptHost.</p></details>
  <details><summary>Можно оставить заявку, если проект ещё в работе?</summary><p>Да. Выберите «Ещё собираю» и расскажите, что планируете выложить.</p></details>

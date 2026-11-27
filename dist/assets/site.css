@@ -13,3 +13,22 @@ h2{font-size:clamp(2.5rem,4.45vw,4.25rem);line-height:1.03}h3{font-size:1.35rem;
 .artboard[data-stage="2"] .catalog{left:48%;right:8%;border:5px solid #292a24;border-radius:19px;box-shadow:5px 6px 0 #632f2038}.artboard[data-stage="2"] .catalog-img{aspect-ratio:1.08}.artboard[data-stage="2"] .catalog small,.artboard[data-stage="2"] .window-dots{display:none}.access-grid>*{min-width:0}
 @media(max-width:700px){.access-grid h2 br{display:initial}.artboard[data-stage="2"] .catalog{left:48%;right:6%;top:5%}.artboard[data-stage="2"] .catalog-img{aspect-ratio:1.3}}
 @media(max-width:500px){.artboard{aspect-ratio:.97}.catalog{left:14%;right:5%;top:6%}.agent-console{bottom:5%;width:84%}.catalog-img{aspect-ratio:1.85}.console-body{font-size:.8rem}}
+.hero-price{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:10px;margin-top:23px;color:var(--muted);font-size:.94rem}
+.hero-price strong{color:var(--ink);font-size:1.55rem;letter-spacing:-.055em;line-height:1.1}
+.hero-price small{font:normal 1rem var(--sans);letter-spacing:0}
+.hero .hero-price+.button{margin-top:17px}
+.speaker{font:.7rem/1.25 var(--mono);color:#f2b084;margin-bottom:5px}
+.agent-console{width:78%;max-width:420px}
+.console-body .command{font:500 1rem/1.4 var(--sans)}
+.demo-terms{font: .85rem/1.45 var(--sans);margin:8px 0 0}
+.demo-terms div{display:flex;justify-content:space-between;gap:8px;padding-block:3px;border-top:1px solid #495040}
+.demo-terms dd{margin:0;white-space:nowrap;font-weight:650;color:#f3e3bd}
+.demo-url{color:#d7e3b3;margin-top:8px;overflow-wrap:anywhere}
+.demo-action{min-height:36px}
+.projects-section{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,8vw,120px);padding-block:clamp(52px,6.5vw,94px);border-bottom:1px solid var(--line)}
+.projects-intro h2{margin-top:13px}.projects-intro>p:last-child{margin-top:17px;color:var(--muted);max-width:36ch}
+.project-types{margin:0}.project-types>div{border-top:1px solid var(--line);padding:16px 0 18px}.project-types>div:last-child{padding-bottom:0}
+.project-types dt{font-weight:650;font-size:1.4rem;letter-spacing:-.035em}.project-types dd{margin:5px 0 0;max-width:58ch;color:var(--muted)}
+.project-types small{display:block;margin-top:7px;color:var(--brick);font-weight:600}
+@media(max-width:700px){.projects-section{grid-template-columns:1fr;gap:24px}.projects-intro h2 br{display:none}.projects-intro h2 br:after{content:" "}}
+@media(max-width:500px){.artboard{min-height:410px;aspect-ratio:auto;display:grid;align-items:end;padding:165px 13px 15px}.agent-console{position:relative;left:auto;bottom:auto;width:94%}.console-head{gap:8px}.console-body{padding:10px 12px}.catalog{top:14px}.demo-action{min-height:40px}}

@@ -15,6 +15,10 @@ if __name__ == "__main__":
     for path in [*PAGES, *LEGAL]:
         folder = target / path.strip("/")
         folder.mkdir(parents=True, exist_ok=True)
-        (folder / "index.html").write_text(render(path,origin,"preview"), encoding="utf-8")
+        page = render(path,origin,"preview")
+        # Link directly to generated documents on static hosts without directory indexes.
+        for route in [*PAGES[1:], *LEGAL]:
+            page = page.replace(f'href="{route}"', f'href="{route}index.html"')
+        (folder / "index.html").write_text(page, encoding="utf-8")
     (target / "robots.txt").write_text(robots(origin,"preview"),encoding="utf-8")
     (target / "sitemap.xml").write_text(sitemap(origin),encoding="utf-8")

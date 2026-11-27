@@ -109,6 +109,10 @@ def application(environ,start_response):
         return result(405,{})
     if path in PAGES or path in LEGAL:
         return send(200,render(path,ORIGIN,MODE,LEGAL_DIR),"text/html; charset=utf-8")
+    if path.endswith("/index.html"):
+        route = path.removesuffix("index.html")
+        if route in PAGES or route in LEGAL:
+            return send(200,render(route,ORIGIN,MODE,LEGAL_DIR),"text/html; charset=utf-8")
     if path+"/" in PAGES+list(LEGAL):
         query = environ.get("QUERY_STRING","")
         return send(308,b"","text/plain",[("Location",path+"/"+("?"+query if query else ""))])

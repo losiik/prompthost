@@ -1,22 +1,19 @@
 "use strict";
-const frames = [
-  ["Опубликуй мой каталог керамики", "Проект открыт в чате агента.", "Отправить запрос"],
-  ["Подтвердить публикацию?", "Здесь агент покажет стоимость. Первые 14 дней — бесплатно.", "Подтвердить в примере"],
-  ["Каталог опубликован", "Ваша ссылка: kruzhok.example", "Повторить пример"]
-];
+const scenes = [...document.querySelectorAll("[data-scene]")];
 let currentFrame = 0;
 function showFrame(index) {
   currentFrame = index;
   document.querySelector(".artboard").dataset.stage = String(index);
-  const [command, reply, action] = frames[index];
-  document.querySelector("[data-command]").textContent = command;
-  document.querySelector("[data-reply]").textContent = reply;
-  document.querySelector("[data-next]").textContent = action;
+  scenes.forEach((scene, position) => { scene.hidden = position !== index; });
+  const scene = scenes[index];
+  document.querySelector("[data-stage-label]").textContent = (index + 1) + " / " + scenes.length + " · " + scene.dataset.label;
+  document.querySelector("[data-next]").textContent = scene.dataset.action;
+  document.querySelector("[data-address]").textContent = index === 2 ? "kruzhok.example" : "Локальный просмотр";
   document.querySelectorAll("[data-frame]").forEach(button => {
     button.setAttribute("aria-pressed", String(Number(button.dataset.frame) === index));
   });
 }
-document.querySelector("[data-next]")?.addEventListener("click", () => showFrame((currentFrame + 1) % frames.length));
+document.querySelector("[data-next]")?.addEventListener("click", () => showFrame((currentFrame + 1) % scenes.length));
 document.querySelectorAll("[data-frame]").forEach(button => button.addEventListener("click", () => showFrame(Number(button.dataset.frame))));
 document.querySelectorAll("[data-copy]").forEach(button => {
   button.addEventListener("click", async () => {
