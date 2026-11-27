@@ -25,10 +25,32 @@ h2{font-size:clamp(2.5rem,4.45vw,4.25rem);line-height:1.03}h3{font-size:1.35rem;
 .demo-terms dd{margin:0;white-space:nowrap;font-weight:650;color:#f3e3bd}
 .demo-url{color:#d7e3b3;margin-top:8px;overflow-wrap:anywhere}
 .demo-action{min-height:36px}
-.projects-section{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,8vw,120px);padding-block:clamp(52px,6.5vw,94px);border-bottom:1px solid var(--line)}
-.projects-intro h2{margin-top:13px}.projects-intro>p:last-child{margin-top:17px;color:var(--muted);max-width:36ch}
-.project-types{margin:0}.project-types>div{border-top:1px solid var(--line);padding:16px 0 18px}.project-types>div:last-child{padding-bottom:0}
-.project-types dt{font-weight:650;font-size:1.4rem;letter-spacing:-.035em}.project-types dd{margin:5px 0 0;max-width:58ch;color:var(--muted)}
-.project-types small{display:block;margin-top:7px;color:var(--brick);font-weight:600}
-@media(max-width:700px){.projects-section{grid-template-columns:1fr;gap:24px}.projects-intro h2 br{display:none}.projects-intro h2 br:after{content:" "}}
+.projects-section {
+  padding-block:clamp(52px,6.5vw,94px);
+  border-bottom:1px solid var(--line);
+}
+.project-stories {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(18px,2.4vw,38px);
+  margin-top:clamp(26px,3vw,44px);
+}
+.project-stories article { min-width:0; }
+.project-stories img {
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:16/9;
+  object-fit:cover;
+  border-radius:6px;
+  background:#e9e7dd;
+}
+.project-stories h3 { font-size:clamp(1.42rem,2.05vw,2rem); margin:20px 0 10px; }
+.project-stories p { max-width:41ch; color:var(--muted); }
+.project-stories .project-price { margin-top:11px; color:var(--brick); font-weight:650; }
+.release { font-size:.85rem; }
+@media(max-width:700px) {
+  .project-stories { grid-template-columns:1fr; gap:32px; }
+  .project-stories h3 { margin-top:14px; }
+}
 @media(max-width:500px){.artboard{min-height:410px;aspect-ratio:auto;display:grid;align-items:end;padding:165px 13px 15px}.agent-console{position:relative;left:auto;bottom:auto;width:94%}.console-head{gap:8px}.console-body{padding:10px 12px}.catalog{top:14px}.demo-action{min-height:40px}}

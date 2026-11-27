@@ -4,12 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Как подключить MCP к Codex — инструкция PromptHost</title>
-  <meta name="description" content="Подключите публичный MCP-сервер к Codex CLI. Команда для терминала, просмотр настроек и проверка вызова инструмента на примере документации OpenAI.">
+  <meta name="description" content="Как подключить MCP в Codex Desktop через настройки или одной командой в Codex CLI. Пример с документацией OpenAI, схема полей и проверка подключения в чате.">
   <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/guide-visuals.css">
   <script defer src="/assets/site.js"></script>
 <link rel="canonical" href="https://prompthost-early-access.klosepsergey123.chatgpt.site/guides/mcp-codex/">
 <meta property="og:type" content="website"><meta property="og:locale" content="ru_RU"><meta property="og:site_name" content="PromptHost">
-<meta property="og:title" content="Как подключить MCP к Codex — инструкция PromptHost"><meta property="og:description" content="Подключите публичный MCP-сервер к Codex CLI. Команда для терминала, просмотр настроек и проверка вызова инструмента на примере документации OpenAI."><meta property="og:url" content="https://prompthost-early-access.klosepsergey123.chatgpt.site/guides/mcp-codex/"><meta property="og:image" content="https://prompthost-early-access.klosepsergey123.chatgpt.site/assets/social.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="robots" content="noindex,follow"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "PromptHost", "item": "https://prompthost-early-access.klosepsergey123.chatgpt.site/"}, {"@type": "ListItem", "position": 2, "name": "Как подключить MCP к Codex", "item": "https://prompthost-early-access.klosepsergey123.chatgpt.site/guides/mcp-codex/"}]}</script></head>
+<meta property="og:title" content="Как подключить MCP к Codex — инструкция PromptHost"><meta property="og:description" content="Как подключить MCP в Codex Desktop через настройки или одной командой в Codex CLI. Пример с документацией OpenAI, схема полей и проверка подключения в чате."><meta property="og:url" content="https://prompthost-early-access.klosepsergey123.chatgpt.site/guides/mcp-codex/"><meta property="og:image" content="https://prompthost-early-access.klosepsergey123.chatgpt.site/assets/social.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="robots" content="noindex,follow"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "PromptHost", "item": "https://prompthost-early-access.klosepsergey123.chatgpt.site/"}, {"@type": "ListItem", "position": 2, "name": "Как подключить MCP к Codex", "item": "https://prompthost-early-access.klosepsergey123.chatgpt.site/guides/mcp-codex/"}]}</script></head>
 <body>
   <header class="wrap topbar">
     <a class="brand" href="/" aria-label="PromptHost, главная"><i aria-hidden="true" class="brand-mark"></i>PromptHost</a>
@@ -18,26 +19,47 @@
   <main class="wrap guide">
     <nav class="breadcrumbs" aria-label="Путь по сайту"><a href="/#guides">Инструкции</a> <span aria-hidden="true">/</span> <span aria-current="page">Codex</span></nav>
     <h1>Как подключить MCP к&nbsp;Codex</h1>
-    <p class="guide-intro">Добавьте сервер одной командой в терминале. После этого Codex сможет искать ответы в документации OpenAI прямо из чата.</p>
-    <p>Понадобится установленный Codex CLI с настроенным доступом к агенту. Откройте терминал, в котором у вас запускается команда <code>codex</code>. Для учебного примера ключ API не требуется.</p>
-    <section class="guide-step" aria-labelledby="step-1">
-      <h2 id="step-1">1. Добавьте сервер</h2>
-      <p>У сервера документации OpenAI есть публичный HTTPS-адрес. Передайте его Codex вместе с именем, по которому будете обращаться к серверу.</p>
+    <p class="guide-intro">Откройте настройки Codex на компьютере, добавьте адрес MCP-сервера и вызовите его из чата. Попробуем на документации OpenAI: после подключения агент сможет искать в ней ответы. Для этого сервера ключ API не нужен.</p>
+    <nav class="guide-route-nav" aria-label="Способы подключения и проверка">
+      <a href="#desktop">Через настройки приложения</a>
+      <a href="#cli">Через терминал</a>
+      <a href="#check">Проверить в чате</a>
+    </nav>
+    <section class="guide-step" aria-labelledby="desktop">
+      <h2 id="desktop">В приложении Codex Desktop</h2>
+      <ol class="guide-instructions">
+        <li><strong>Откройте настройки.</strong> В настольном приложении перейдите в «Настройки» (<span lang="en">Settings</span>), выберите «Серверы MCP» (<span lang="en">MCP servers</span>) и нажмите «Добавить сервер» (<span lang="en">Add server</span>).</li>
+        <li><strong>Заполните три поля по схеме ниже.</strong> Для удалённого сервера выберите <span lang="en">Streamable HTTP</span>. Появится поле для адреса. Поля токена и заголовков для этого примера оставьте пустыми.</li>
+        <li><strong>Сохраните подключение.</strong> Нажмите <span lang="en">Save</span>, затем <span lang="en">Restart</span>, если приложение предложит перезапуск. Введите <code>/mcp</code> в поле сообщения и найдите <code>openaiDeveloperDocs</code> среди подключённых серверов.</li>
+      </ol>
+      <figure class="guide-figure settings-figure">
+        <figcaption>Схема заполнения формы в Codex Desktop</figcaption>
+        <dl class="guide-fields">
+          <div><dt>Имя</dt><dd><code>openaiDeveloperDocs</code></dd></div>
+          <div><dt>Тип подключения</dt><dd>Streamable HTTP</dd></div>
+          <div><dt>URL сервера</dt><dd><code>https://developers.openai.com/mcp</code></dd></div>
+        </dl>
+      </figure>
+      <p>В разных версиях клиента названия могут отличаться. Ориентир — раздел управления MCP и форма добавления сервера с полем URL. После сохранения переходите к <a href="#check">проверке в чате</a>.</p>
+    </section>
+    <section class="guide-step" aria-labelledby="cli">
+      <h2 id="cli">Через терминал в Codex CLI</h2>
+      <p>Этот способ подходит, если у вас установлен Codex CLI. Приложение и CLI используют общие настройки на одном компьютере. Достаточно добавить сервер одним из способов.</p>
+      <p>Откройте терминал, в котором запускается <code>codex</code>, и зарегистрируйте сервер.</p>
       <div class="codebox">
         <pre><code>codex mcp add openaiDeveloperDocs --url https://developers.openai.com/mcp</code></pre>
         <button type="button" data-copy aria-label="Скопировать команду добавления сервера" aria-live="polite">Скопировать</button>
       </div>
-    </section>
-    <section class="guide-step" aria-labelledby="step-2">
-      <h2 id="step-2">2. Проверьте запись в списке</h2>
+      <p>Проверьте, что Codex сохранил запись.</p>
       <div class="codebox">
         <pre><code>codex mcp list</code></pre>
         <button type="button" data-copy aria-label="Скопировать команду просмотра серверов" aria-live="polite">Скопировать</button>
       </div>
       <p>Найдите <code>openaiDeveloperDocs</code> и адрес <code>https://developers.openai.com/mcp</code>. Эта запись подтверждает, что настройки сохранились. Чтобы проверить доступ к инструментам, откройте новый чат командой <code>codex</code>.</p>
     </section>
-    <section class="guide-step" aria-labelledby="step-3">
-      <h2 id="step-3">3. Попросите Codex открыть документацию</h2>
+    <section class="guide-step" aria-labelledby="check">
+      <h2 id="check">Проверьте подключение в чате</h2>
+      <p>Откройте новый чат в приложении или в CLI и попросите Codex воспользоваться только что добавленным сервером.</p>
       <blockquote>Через openaiDeveloperDocs найди в документации OpenAI, что ограничивает max_output_tokens в Responses API. Приведи ссылку на источник.</blockquote>
       <p>Раскройте действие агента в чате. В истории должен появиться вызов инструмента <code>search_openai_docs</code> или <code>fetch_openai_doc</code>, а в ответе — ссылка на страницу документации.</p>
     </section>
@@ -53,8 +75,8 @@
       </details>
     </section>
     <aside class="guide-note" aria-label="Источники и проверка">
-      <p><strong>Проверка от <time datetime="2026-11-27">27 ноября 2026 года</time>.</strong> Синтаксис команды добавления сверен со справкой Codex CLI 0.171.0-alpha.13.2. Тестовый поиск выполнен напрямую через MCP OpenAI.</p>
-      <p><a href="https://developers.openai.com/codex/mcp/">MCP в Codex</a> · <a href="https://developers.openai.com/learn/docs-mcp">Пример подключения OpenAI Docs MCP</a></p>
+      <p><strong>Проверено <time datetime="2026-11-27">27 ноября 2026 года</time>.</strong> Путь в настольном приложении сверен с инструкцией OpenAI, русские подписи — с ресурсами Windows-приложения 26.1120.6357.0. Синтаксис команды соответствует справке Codex CLI 0.171.0-alpha.13.2. Тестовый поиск выполнен напрямую через MCP OpenAI.</p>
+      <p><a href="https://learn.chatgpt.com/docs/extend/mcp?surface=cli#configure-in-the-chatgpt-desktop-app">Настройка в настольном приложении OpenAI</a> · <a href="https://developers.openai.com/learn/docs-mcp">Пример подключения OpenAI Docs MCP</a></p>
     </aside>
     <footer class="guide-related">
       <h2>Хотите публиковать проекты из чата?</h2>

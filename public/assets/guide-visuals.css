@@ -1,0 +1,91 @@
+.guide-route-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1.35rem;
+  margin-block: 1.45rem 2rem;
+  padding-block: .75rem;
+  border-block: 1px solid var(--line);
+  font-size: .95rem;
+}
+
+.guide-route-nav a {
+  padding-block: .3rem;
+  text-underline-offset: .2em;
+}
+
+.guide .guide-instructions {
+  padding-inline-start: 1.65rem;
+}
+
+.guide .guide-instructions > li {
+  margin-block: .7rem;
+  padding-inline-start: .3rem;
+}
+
+.guide .guide-instructions > li::marker {
+  color: var(--brick);
+  font-weight: 700;
+}
+
+.guide-figure {
+  margin: 1.5rem 0;
+  max-width: 43rem;
+}
+
+.guide-figure figcaption {
+  color: var(--muted);
+  font-size: .9rem;
+  line-height: 1.55;
+}
+
+.settings-figure {
+  background: #eeeee6;
+  border-left: 3px solid var(--brick);
+  padding: 1rem clamp(1rem, 3vw, 1.75rem);
+}
+
+.guide-fields {
+  margin: .75rem 0 0;
+}
+
+.guide-fields > div {
+  display: grid;
+  grid-template-columns: minmax(9rem, .65fr) 1.35fr;
+  gap: .35rem 1.25rem;
+  padding-block: .7rem;
+  border-top: 1px solid var(--line);
+}
+
+.guide-fields dt {
+  color: var(--muted);
+}
+
+.guide-fields dd {
+  margin: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.screenshot-figure {
+  max-width: 37rem;
+}
+
+.screenshot-figure > a {
+  display: block;
+}
+
+.screenshot-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: .35rem;
+}
+
+.screenshot-figure figcaption {
+  margin-top: .6rem;
+}
+
+@media (max-width: 480px) {
+  .guide-route-nav { flex-direction: column; }
+  .guide-fields > div { grid-template-columns: 1fr; }
+}

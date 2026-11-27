@@ -3,9 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Как подключить MCP к Claude Code — инструкция PromptHost</title>
-  <meta name="description" content="Подключите удалённый MCP-сервер к Claude Code через HTTP. Добавление в папке проекта, проверка состояния через /mcp и тестовый запрос к документации OpenAI.">
+  <title>Как подключить MCP к Claude Desktop и Claude Code — инструкция PromptHost</title>
+  <meta name="description" content="Подключите MCP через меню настольного Claude или командой в Claude Code. Пошаговая инструкция со скриншотами, адресом тестового сервера и проверкой в чате.">
   <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/guide-visuals.css">
   <script defer src="/assets/site.js"></script>
 </head>
 <body>
@@ -15,11 +16,39 @@
   </header>
   <main class="wrap guide">
     <nav class="breadcrumbs" aria-label="Путь по сайту"><a href="/#guides">Инструкции</a> <span aria-hidden="true">/</span> <span aria-current="page">Claude Code</span></nav>
-    <h1>Как подключить MCP к&nbsp;Claude Code</h1>
-    <p class="guide-intro">Зарегистрируйте удалённый HTTP-сервер в терминале проекта. Затем откройте Claude Code и проверьте, что агент может вызвать поиск по документации OpenAI.</p>
+    <h1>Как подключить MCP к Claude Desktop и Claude Code</h1>
+    <p class="guide-intro">Подключите документацию OpenAI как инструмент Claude. Вы сможете задать вопрос в чате и увидеть, какую страницу Claude нашёл через MCP. Для примера ключ API не нужен.</p>
+    <nav class="guide-route-nav" aria-label="Способ подключения"><a href="#desktop">В настольном приложении</a><a href="#cli">В терминале</a></nav>
+    <section class="guide-step" aria-labelledby="desktop">
+      <h2 id="desktop">В настольном приложении Claude</h2>
+      <h3>1. Откройте список подключений</h3>
+      <p>Войдите в Claude Desktop и откройте <strong>Customize → Connectors</strong> в боковом меню. Нажмите <strong>Add → Custom → Web</strong>. В версии с кнопкой <strong>+ Add</strong> выберите <strong>Add custom connector</strong>.</p>
+      <figure class="guide-figure screenshot-figure">
+        <a href="/assets/guide-claude-url.png" aria-label="Увеличить снимок меню Connectors"><img src="/assets/guide-claude-url.png" width="1616" height="282" style="display:block;width:100%;height:auto" loading="lazy" alt="В списке Connectors есть кнопка Add custom connector рядом с Browse connectors."></a>
+        <figcaption>Список подключений в версии Claude с кнопкой Add custom connector. Нажмите на изображение, чтобы увеличить.</figcaption>
+      </figure>
+      <h3>2. Введите название и адрес сервера</h3>
+      <p>Назовите подключение <strong>OpenAI Docs</strong>. В поле адреса MCP-сервера вставьте полный URL, включая <code>/mcp</code>.</p>
+      <div class="codebox">
+        <pre><code>https://developers.openai.com/mcp</code></pre>
+        <button type="button" data-copy aria-label="Скопировать адрес сервера OpenAI Docs">Скопировать</button>
+      </div>
+      <figure class="guide-figure screenshot-figure">
+        <a href="/assets/guide-claude-add.png" aria-label="Увеличить снимок формы подключения"><img src="/assets/guide-claude-add.png" width="1038" height="809" style="display:block;width:100%;max-width:540px;height:auto" loading="lazy" alt="Форма Add custom connector с названием сервера в первом поле и полным HTTPS-адресом во втором."></a>
+        <figcaption>На снимке введён Example Remote Server из документации MCP. Для этой инструкции используйте адрес OpenAI Docs выше.</figcaption>
+      </figure>
+      <h3>3. Сохраните подключение</h3>
+      <p>Нажмите <strong>Continue</strong>. Если откроется выбор способа входа, выберите <strong>No sign in</strong> для открытой документации OpenAI. Завершите настройку кнопкой <strong>Add</strong>. В списке найдите OpenAI Docs и нажмите <strong>Connect</strong>, если рядом отображается эта кнопка.</p>
+      <h3>4. Вызовите инструмент из чата</h3>
+      <p>Откройте чат, нажмите <strong>+</strong> рядом с полем сообщения и включите OpenAI Docs в разделе <strong>Connectors</strong>. Во вкладке <strong>Code</strong> откройте локальную сессию под тем же аккаунтом Claude. Ей доступны подключённые коннекторы аккаунта.</p>
+      <blockquote>Через OpenAI Docs найди в документации, что ограничивает max_output_tokens в Responses API. Дай ссылку на найденную страницу.</blockquote>
+      <p>Раскройте действие Claude над ответом. Проверьте название инструмента и ссылку на документацию. Так видно, что Claude действительно воспользовался подключением.</p>
+    </section>
+    <section class="guide-step" aria-labelledby="cli">
+    <h2 id="cli">В терминале Claude Code</h2>
     <p>Понадобится настроенный Claude Code. Откройте терминал в папке проекта, из которой запускаете <code>claude</code>. Для учебного примера ключ API не требуется.</p>
     <section class="guide-step" aria-labelledby="step-1">
-      <h2 id="step-1">1. Добавьте сервер для этого проекта</h2>
+      <h3 id="step-1">1. Добавьте сервер для этого проекта</h3>
       <p>Флаг <code>--transport http</code> сообщает Claude Code, что сервер принимает запросы по сети. Команда с настройками по умолчанию сохраняет подключение для вас в контексте текущего проекта.</p>
       <div class="codebox">
         <pre><code>claude mcp add --transport http openaiDeveloperDocs https://developers.openai.com/mcp</code></pre>
@@ -27,7 +56,7 @@
       </div>
     </section>
     <section class="guide-step" aria-labelledby="step-2">
-      <h2 id="step-2">2. Посмотрите статус подключения</h2>
+      <h3 id="step-2">2. Посмотрите статус подключения</h3>
       <div class="codebox">
         <pre><code>claude mcp list</code></pre>
         <button type="button" data-copy aria-label="Скопировать команду просмотра серверов" aria-live="polite">Скопировать</button>
@@ -35,13 +64,18 @@
       <p>Найдите <code>openaiDeveloperDocs</code> и статус <code>Connected</code>. Если вы уже открыли чат Claude Code, список и состояние серверов можно посмотреть командой <code>/mcp</code>.</p>
     </section>
     <section class="guide-step" aria-labelledby="step-3">
-      <h2 id="step-3">3. Проверьте поиск в чате</h2>
+      <h3 id="step-3">3. Проверьте поиск в чате</h3>
       <p>Запустите <code>claude</code> из той же папки. Отправьте запрос и подтвердите вызов инструмента, если клиент попросит разрешение.</p>
       <blockquote>Через openaiDeveloperDocs найди в документации OpenAI, что ограничивает max_output_tokens в Responses API. Приведи ссылку на источник.</blockquote>
       <p>Раскройте действие агента в чате. В истории должен появиться вызов инструмента <code>search_openai_docs</code> или <code>fetch_openai_doc</code>, а в ответе — ссылка на страницу документации.</p>
     </section>
+    </section>
     <section class="guide-step">
       <h2>Если возникла ошибка</h2>
+      <details>
+        <summary>В рабочем аккаунте нет добавления коннектора</summary>
+        <p>В Team подключение добавляет владелец организации. В Enterprise это может сделать владелец или сотрудник с правом Manage access to Libraries. После добавления откройте Connectors в своём аккаунте и подключите OpenAI Docs.</p>
+      </details>
       <details>
         <summary>В другой папке сервер пропал из списка</summary>
         <p>Вернитесь в каталог, из которого добавляли сервер. Такой способ настройки привязан к рабочему проекту.</p>
@@ -52,8 +86,9 @@
       </details>
     </section>
     <aside class="guide-note" aria-label="Источники и проверка">
-      <p><strong>Проверка от <time datetime="2026-11-27">27 ноября 2026 года</time>.</strong> Команды и названия состояний сверены с документацией Claude Code. Тестовый поиск выполнен напрямую через MCP OpenAI.</p>
-      <p><a href="https://code.claude.com/docs/en/mcp">MCP в Claude Code</a> · <a href="https://developers.openai.com/learn/docs-mcp">Пример подключения OpenAI Docs MCP</a></p>
+      <p><strong>Проверка от <time datetime="2026-11-27">27 ноября 2026 года</time>.</strong> Названия меню и команды сверены с документацией Anthropic. Тестовый поиск выполнен напрямую через MCP OpenAI.</p>
+      <p><a href="https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities">Коннекторы Claude Desktop</a> · <a href="https://code.claude.com/docs/en/desktop#connect-external-tools">Коннекторы во вкладке Code</a> · <a href="https://code.claude.com/docs/en/mcp">Команды Claude Code</a> · <a href="https://developers.openai.com/learn/docs-mcp">OpenAI Docs MCP</a></p>
+      <p>Скриншоты из руководства <a href="https://modelcontextprotocol.io/docs/develop/connect-remote-servers">Connect to remote MCP Servers</a>, Model Context Protocol. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
     </aside>
     <footer class="guide-related">
       <h2>Хотите публиковать проекты из чата?</h2>
