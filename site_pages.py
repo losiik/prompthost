@@ -2,7 +2,10 @@
 import html
 import json
 import re
+import os
+import time
 from pathlib import Path
+from survey import fieldsets
 
 ROOT = Path(__file__).resolve().parent
 PUBLIC = ROOT / "public"
@@ -16,11 +19,18 @@ def legal_page(path, legal_dir):
     if legal_dir:
         body = (Path(legal_dir) / (path.strip("/") + ".html")).read_text(encoding="utf-8")
     else:
-        body = "<p>Сейчас доступна версия для проверки. Используйте вымышленный контакт, если хотите пройти форму.</p><p>Перед открытием раннего доступа здесь появятся сведения об операторе, целях и сроках обработки, порядке отзыва согласия и контакте для обращений.</p>"
+        operator = html.escape(os.getenv("PH_OPERATOR") or "Команда PromptHost")
+        email = html.escape(os.getenv("PH_PRIVACY_EMAIL") or "")
+        purpose = "регистрации на ранний доступ, приглашения к запуску и анализа спроса на хостинг"
+        contact = f"<p>По вопросам обработки и отзыва согласия напишите на {email}.</p>" if email else ""
+        if path=="/consent/":
+            body = f"<p>Отмечая согласие, я разрешаю оператору ({operator}) собирать и хранить мой контакт, ответы анкеты и источник перехода для {purpose}.</p><p>Согласие действует до достижения этих целей или его отзыва.</p>{contact}"
+        else:
+            body = f"<p>Оператор — {operator}. Для {purpose} в базе сохраняются ваш email или Telegram, ответы анкеты, источник перехода, дата заявки и версия согласия.</p><p>Доступ к списку заявок есть у администратора. Данные хранятся до достижения указанных целей либо отзыва согласия.</p>{contact}"
     return f'''<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{name} — PromptHost</title><meta name="description" content="{name} для участников раннего доступа PromptHost."><link rel="stylesheet" href="/assets/site.css"></head><body><header class="wrap topbar"><a class="brand" href="/"><i class="brand-mark"></i>PromptHost</a><a href="/#early">К форме заявки</a></header><main class="wrap legal"><h1>{name}</h1>{body}</main></body></html>'''
 
 
-def render(path, origin, mode, legal_dir=None):
+def render(path, origin, mode, legal_dir=None, deadline=None):
     if path in LEGAL:
         source = legal_page(path, legal_dir)
     elif path in PAGES:
@@ -40,10 +50,14 @@ def render(path, origin, mode, legal_dir=None):
         crumbs = [{"@type":"ListItem","position":1,"name":"PromptHost","item":origin+"/"},
                   {"@type":"ListItem","position":2,"name":title.split(" — ")[0],"item":origin+path}]
         meta += '<script type="application/ld+json">' + json.dumps({"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":crumbs},ensure_ascii=False) + '</script>'
-    if mode == "live":
-        source = re.sub(r'<p class="preview-note"[^>]*>.*?</p>', "", source)
-    elif mode == "preview":
-        source = source.replace("Предпросмотр формы. Используйте вымышленный контакт.", "Демонстрационная форма. Введите вымышленный контакт, чтобы проверить заполнение.")
+    if path == "/":
+        now = int(time.time())
+        source = source.replace("<!-- survey-fields -->",fieldsets())
+        source = source.replace("__NOW__",str(now)).replace("__DEADLINE__",str(deadline or 0))
+        if deadline:
+            remaining = max(0,deadline-now)
+            units = iter([remaining//86400, remaining//3600%24, remaining//60%60, remaining%60])
+            source = re.sub(r"<b data-unit>\d+</b>",lambda _: f"<b data-unit>{next(units):02d}</b>", source)
     return source.replace('<html lang="ru">',f'<html lang="ru" data-mode="{mode}">').replace("</head>",meta+"</head>")
 
 
@@ -55,4 +69,4 @@ def sitemap(origin):
 def robots(origin, mode):
     if mode != "live":
         return "User-agent: *\nDisallow: /\n"
-    return f"User-agent: *\nDisallow: /api/\nSitemap: {origin}/sitemap.xml\n"
+    return f"User-agent: *\nDisallow: /api/\nDisallow: /admin\nSitemap: {origin}/sitemap.xml\n"

@@ -49,6 +49,28 @@ h2{font-size:clamp(2.5rem,4.45vw,4.25rem);line-height:1.03}h3{font-size:1.35rem;
 .project-stories p { max-width:41ch; color:var(--muted); }
 .project-stories .project-price { margin-top:11px; color:var(--brick); font-weight:650; }
 .release { font-size:.85rem; }
+.lead + .lead { margin-top:.65em; }
+.hero-art figcaption { justify-content:flex-end; }
+.countdown { padding:18px 0 20px; border-block:1px solid var(--line); margin:24px 0; max-width:370px; }
+.countdown>p { font-weight:650; margin-bottom:11px; }
+.countdown-digits { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+.countdown-digits span { display:grid; font-size:.82rem; color:var(--muted); }
+.countdown-digits b { font:600 clamp(1.8rem,3vw,2.8rem)/1.2 var(--mono); color:var(--brick); font-variant-numeric:tabular-nums; }
+.survey-group legend { margin-bottom:5px; }
+.survey-group>small:not(.error) { color:var(--muted); }
+.survey-options { display:flex; flex-wrap:wrap; gap:6px 12px; margin-top:5px; }
+.survey-options label { display:inline-flex; align-items:center; gap:7px; padding:7px 10px; border:1px solid var(--line); border-radius:4px; cursor:pointer; }
+.survey-options label:has(:checked) { background:#f2e6d9; border-color:var(--brick); }
+.survey-options input { width:16px; height:16px; margin:0; accent-color:var(--brick); }
+.survey-group .error:not(:empty) { display:block; }
+.admin-main { padding-block:40px; }
+.admin-main h1 { font-size:clamp(2.3rem,5vw,4.5rem); }
+.login-form { max-width:370px; gap:9px; }
+.admin-bar,.admin-pages { display:flex; align-items:center; justify-content:space-between; margin:20px 0; }
+.admin-bar button { font:inherit; background:transparent; border:1px solid var(--line); border-radius:4px; padding:7px 12px; }
+.inbox-scroll { overflow:auto; }
+.inbox-scroll table { width:100%; border-collapse:collapse; background:#fffef9; }
+.inbox-scroll td,.inbox-scroll th { padding:12px; text-align:left; border-bottom:1px solid var(--line); font-size:.9rem; vertical-align:top; overflow-wrap:anywhere; min-width:8em; }
 @media(max-width:700px) {
   .project-stories { grid-template-columns:1fr; gap:32px; }
   .project-stories h3 { margin-top:14px; }

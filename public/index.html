@@ -17,8 +17,9 @@
   <div class="hero-copy">
     <p class="eyebrow release"><span aria-hidden="true"></span>Готовим запуск</p>
     <h1>Опубликуйте<br>приложение<br><em>за 5 минут</em></h1>
-    <p class="lead">Подключите PromptHost к Cursor, Claude Code или Codex через MCP. Дальше — два клика в чате. Отправьте «Опубликуй проект» и подтвердите цену. Агент сам развернёт приложение, подключит домен с HTTPS и пришлёт ссылку для клиента.</p>
-    <p class="hero-price"><strong>от 300 ₽<small> в месяц</small></strong><span>за хостинг лендинга</span></p>
+    <p class="lead">Создали свой проект с ИИ, но не знаете, как разместить его в интернете?</p>
+    <p class="lead">С PromptHost MCP ваше приложение появится в интернете со своим доменом. Вам останется только отправить ссылку первым клиентам.</p>
+    <p class="hero-price"><strong>от 300 ₽<small> в месяц</small></strong></p>
     <a class="button primary" href="#early">Оставить заявку</a>
     <p class="trial"><strong>14 дней бесплатно</strong> с первой публикации для участников раннего доступа.</p>
   </div>
@@ -48,7 +49,7 @@
       </div><button type="button" class="demo-action" data-next>Отправить запрос</button></div>
     </div>
    </div>
-   <figcaption><span>Пример работы после запуска</span><div class="frame-controls" role="group" aria-label="Шаг примера"><button type="button" data-frame="0" aria-pressed="true" aria-label="Шаг 1. Запрос">1</button><button type="button" data-frame="1" aria-pressed="false" aria-label="Шаг 2. Подтверждение">2</button><button type="button" data-frame="2" aria-pressed="false" aria-label="Шаг 3. Ссылка">3</button></div></figcaption>
+   <figcaption><div class="frame-controls" role="group" aria-label="Шаг примера"><button type="button" data-frame="0" aria-pressed="true" aria-label="Шаг 1. Запрос">1</button><button type="button" data-frame="1" aria-pressed="false" aria-label="Шаг 2. Подтверждение">2</button><button type="button" data-frame="2" aria-pressed="false" aria-label="Шаг 3. Ссылка">3</button></div></figcaption>
   </figure>
  </section>
  <section id="how" class="steps-section"><div class="wrap">
@@ -68,12 +69,12 @@
   </div>
  </section>
  <section id="early" class="access-section"><div class="wrap access-grid">
-  <div><h2>Ранний доступ</h2><p>Что хотите опубликовать? Расскажите о проекте. В день запуска напишем вам и поможем с первой публикацией.</p><p class="offer"><strong>14 дней</strong> бесплатного хостинга за заявку до запуска. После запуска пробный период составит 7 дней.</p></div>
+  <div><h2>Ранний доступ</h2><p>Оставьте контакт и отметьте, что вы собираете. В день запуска напишем, как опубликовать проект.</p>
+   <div class="countdown" data-deadline="__DEADLINE__" data-now="__NOW__"><p data-countdown-label>До запуска PromptHost</p><div class="countdown-digits" role="timer"><span><b data-unit>15</b>дней</span><span><b data-unit>00</b>часов</span><span><b data-unit>00</b>минут</span><span><b data-unit>00</b>секунд</span></div></div>
+   <p class="offer"><strong>14 дней</strong> бесплатного хостинга за заявку до запуска. После запуска пробный период составит 7 дней.</p></div>
   <form id="lead-form" action="/api/leads" method="post">
-   <p class="preview-note" id="mode-note">Предпросмотр формы. Используйте вымышленный контакт.</p>
    <label for="contact">Email или имя в Telegram</label><input id="contact" name="contact" required maxlength="160" placeholder="you@example.com или @username" aria-describedby="contact-error"><small class="error" id="contact-error"></small>
-   <label for="project">Что хотите опубликовать?</label><textarea id="project" name="project" required minlength="5" maxlength="1200" rows="3" placeholder="Например, каталог керамики, который я собрал в Cursor" aria-describedby="project-error"></textarea><small class="error" id="project-error"></small>
-   <fieldset><legend>Проект готов к публикации?</legend><div class="radio-row"><label><input type="radio" name="ready" value="yes" required> Да, готов</label><label><input type="radio" name="ready" value="no"> Ещё собираю</label></div></fieldset>
+   <!-- survey-fields -->
    <label class="consent"><input type="checkbox" name="consent" value="yes" required><span>Даю <a href="/consent/">согласие на обработку данных</a> по условиям <a href="/privacy/">политики</a>.</span></label>
    <button class="button primary" type="submit">Отправить заявку</button>
    <p class="form-status" role="status" aria-live="polite"></p>
@@ -86,7 +87,7 @@
  <details open><summary>Сколько стоит хостинг?</summary><p>Хостинг лендинга — от 300 ₽ в месяц. Для бота или SaaS цена зависит от памяти, нагрузки и базы данных. Точную стоимость агент покажет в чате перед публикацией. Запуск — после вашего подтверждения.</p></details>
  <details><summary>Когда начнутся бесплатные дни?</summary><p>С первой успешной публикации проекта. У участников раннего доступа будет 14 дней, у тех, кто придёт после запуска, — 7 дней.</p></details>
  <details><summary>Нужно покупать домен?</summary><p>Для первой публикации хватит HTTPS-адреса, который выдаст PromptHost.</p></details>
- <details><summary>Можно оставить заявку, если проект ещё в работе?</summary><p>Да. Выберите «Ещё собираю» и расскажите, что планируете выложить.</p></details>
+ <details><summary>Можно оставить заявку, если проект ещё в работе?</summary><p>Да. Выберите «Ещё собираю» или «Пока есть идея» в вопросе о стадии проекта.</p></details>
  </div></section>
 </main>
 <footer class="wrap foot"><a class="brand" href="/"><i class="brand-mark" aria-hidden="true"></i>PromptHost</a><a href="/privacy/">Обработка данных</a><a href="#early">Ранний доступ</a></footer>

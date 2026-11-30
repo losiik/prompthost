@@ -51,6 +51,23 @@ function track(event) {
 }
 track("visit");
 document.querySelectorAll('a[href$="#early"]').forEach(link => link.addEventListener("click",() => track("cta")));
+const countdown = document.querySelector("[data-deadline]");
+if (countdown && Number(countdown.dataset.deadline)>0) {
+  const endsIn = Number(countdown.dataset.deadline)-Number(countdown.dataset.now);
+  const started = performance.now();
+  const digits = countdown.querySelectorAll("[data-unit]");
+  function tick() {
+    const remaining = Math.max(0, endsIn-Math.floor((performance.now()-started)/1000));
+    const values = [Math.floor(remaining/86400), Math.floor(remaining/3600)%24, Math.floor(remaining/60)%60, remaining%60];
+    digits.forEach((element,index) => { element.textContent = String(values[index]).padStart(2,"0"); });
+    if (!remaining) {
+      countdown.querySelector("[data-countdown-label]").textContent = "Обратный отсчёт завершён";
+      clearInterval(timer);
+    }
+  }
+  const timer = setInterval(tick,1000);
+  tick();
+}
 const form = document.querySelector("#lead-form");
 if (form) {
   const status = form.querySelector(".form-status");
@@ -62,13 +79,15 @@ if (form) {
   });
   form.addEventListener("submit",async event => {
     event.preventDefault();
-    const data = Object.fromEntries(new FormData(form));
+    const answers = new FormData(form);
+    const data = Object.fromEntries(answers);
+    data.types = answers.getAll("types");
     const errors = {};
     if (!/^(?:[^\s@]+@[^\s@]+\.[^\s@]+|@[a-zA-Z][a-zA-Z0-9_]{4,31})$/.test(data.contact.trim())) errors.contact = "Укажите email или Telegram в формате @username.";
-    if (data.project.trim().length < 5) errors.project = "Опишите проект в нескольких словах.";
+    if (!data.types.length) errors.types = "Выберите хотя бы один тип проекта.";
     function showErrors(fields) {
       Object.entries(fields).forEach(([name,message]) => {
-        const field = form.elements.namedItem(name);
+        const field = form.querySelector('[name="'+CSS.escape(name)+'"]');
         const error = document.getElementById(name + "-error");
         if (field && error) { field.setAttribute("aria-invalid","true"); error.textContent = message; }
       });
@@ -76,7 +95,7 @@ if (form) {
     }
     if (Object.keys(errors).length) { showErrors(errors); return; }
     if (mode === "preview") {
-      status.textContent = "Пример заполнен. В этой версии заявки не отправляются.";
+      status.textContent = "Приём заявок доступен в серверной версии PromptHost.";
       return;
     }
     const button = form.querySelector("[type=submit]");
@@ -87,7 +106,7 @@ if (form) {
       const result = await response.json();
       if (result.fields) showErrors(result.fields);
       if (!response.ok) throw new Error();
-      status.textContent = mode === "local" ? "Тестовая заявка записана в локальную базу." : "Заявка принята. Напишем вам, когда откроем ранний доступ.";
+      status.textContent = "Заявка принята. Напишем вам, когда откроем ранний доступ.";
       form.reset();
     } catch {
       status.textContent = "Не удалось отправить заявку. Проверьте поля и попробуйте ещё раз.";

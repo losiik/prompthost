@@ -4,20 +4,21 @@ import json
 import mimetypes
 import os
 import re
-import sqlite3
-from contextlib import closing
+import psycopg
 from datetime import datetime, timedelta, timezone
 from http import HTTPStatus
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import parse_qs, urlsplit
 from wsgiref.simple_server import WSGIRequestHandler, make_server
 
-from site_pages import ROOT, PUBLIC, PAGES, LEGAL, render, robots, sitemap
+from site_pages import PUBLIC, PAGES, LEGAL, render, robots, sitemap
+import admin
+from survey import validate
+from storage import connect, launch_deadline
 
 MODE = os.getenv("PH_MODE", "local")
 PORT = int(os.getenv("PORT", "8765"))
 ORIGIN = os.getenv("PH_ORIGIN", f"http://127.0.0.1:{PORT}").rstrip("/")
-DB = Path(os.getenv("PH_DATABASE", str(ROOT / "var" / f"{MODE}.sqlite3")))
 LEGAL_DIR = os.getenv("PH_LEGAL_DIR")
 CONTACT = re.compile(r"(?:[^\s@]+@[^\s@]+\.[^\s@]+|@[a-zA-Z][a-zA-Z0-9_]{4,31})")
 UTM = ("utm_source","utm_medium","utm_campaign","utm_content","utm_term")
@@ -26,24 +27,11 @@ if MODE not in {"local", "live"}:
 if MODE == "live":
     if urlsplit(ORIGIN).scheme != "https" or not urlsplit(ORIGIN).hostname:
         raise ValueError("Set PH_ORIGIN to the public HTTPS origin")
-    if not LEGAL_DIR or not all((Path(LEGAL_DIR)/name).is_file() for name in ["privacy.html","consent.html"]):
-        raise ValueError("Set PH_LEGAL_DIR to the approved privacy and consent HTML fragments")
-
-SCHEMA = """
-CREATE TABLE IF NOT EXISTS leads (
- id INTEGER PRIMARY KEY, created TEXT NOT NULL, contact TEXT NOT NULL COLLATE NOCASE UNIQUE,
- project TEXT NOT NULL, ready TEXT NOT NULL, consent_version TEXT NOT NULL, source TEXT NOT NULL,
- qualified INTEGER NOT NULL DEFAULT 0);
-CREATE TABLE IF NOT EXISTS events (
- created TEXT NOT NULL, visit TEXT NOT NULL, event TEXT NOT NULL, source TEXT NOT NULL,
- UNIQUE(visit,event,source));
-"""
-def initialize():
-    DB.parent.mkdir(exist_ok=True, parents=True)
-    with closing(sqlite3.connect(DB)) as db:
-        db.execute("PRAGMA journal_mode=WAL")
-        db.executescript(SCHEMA)
-
+    if LEGAL_DIR:
+        if not all((Path(LEGAL_DIR)/name).is_file() for name in ["privacy.html","consent.html"]):
+            raise ValueError("PH_LEGAL_DIR must contain privacy.html and consent.html")
+    elif not os.getenv("PH_OPERATOR") or not os.getenv("PH_PRIVACY_EMAIL"):
+        raise ValueError("Set PH_OPERATOR and PH_PRIVACY_EMAIL or mount your approved PH_LEGAL_DIR")
 
 def attribution(data):
     return json.dumps({key:data[key][:100] for key in UTM if isinstance(data.get(key),str) and data[key]},ensure_ascii=False,sort_keys=True)
@@ -54,25 +42,23 @@ def api(path, data):
     source = attribution(data)
     if path == "/api/leads":
         contact = data.get("contact","").strip() if isinstance(data.get("contact"),str) else ""
-        project = data.get("project","").strip() if isinstance(data.get("project"),str) else ""
-        errors = {}
+        errors = validate(data)
         if len(contact)>160 or not CONTACT.fullmatch(contact):
             errors["contact"] = "Введите email или имя в Telegram с @."
-        if not 5 <= len(project) <= 1200:
-            errors["project"] = "Добавьте описание проекта длиной от 5 до 1200 символов."
-        if errors or data.get("ready") not in ("yes","no") or data.get("consent")!="yes":
+        if errors or data.get("consent")!="yes":
             return 422, {"fields":errors}
-        with closing(sqlite3.connect(DB,timeout=5)) as db, db:
-            db.execute("""INSERT INTO leads(created,contact,project,ready,consent_version,source)
-                       VALUES(?,?,?,?,?,?) ON CONFLICT(contact) DO NOTHING""",
-                       (now,contact.lower(),project,data["ready"],os.getenv("PH_CONSENT_VERSION","v1"),source))
+        profile = {"types":list(dict.fromkeys(data["types"])), "first":data["first"], "role":data["role"]}
+        with connect() as db:
+            db.execute("""INSERT INTO leads(created,contact,project,ready,consent_version,source,profile)
+                       VALUES(%s,%s,%s,%s,%s,%s,%s) ON CONFLICT(lower(contact)) DO NOTHING""",
+                       (now,contact.lower(),"",data["ready"],os.getenv("PH_CONSENT_VERSION","v2"),source,json.dumps(profile)))
     else:
         visit = data.get("visit")
         event = data.get("event")
         if event not in ("visit","cta") or not isinstance(visit,str) or not re.fullmatch(r"[a-fA-F0-9-]{36}",visit):
             return 422, {}
-        with closing(sqlite3.connect(DB,timeout=5)) as db, db:
-            db.execute("INSERT OR IGNORE INTO events VALUES(?,?,?,?)",(now,visit,event,source))
+        with connect() as db:
+            db.execute("INSERT INTO events VALUES(%s,%s,%s,%s) ON CONFLICT DO NOTHING",(now,visit,event,source))
     return 200, {"ok":True}
 
 
@@ -86,33 +72,52 @@ def application(environ,start_response):
         return [] if method=="HEAD" else [raw]
     def result(code, data):
         return send(code,json.dumps(data,ensure_ascii=False),"application/json; charset=utf-8",[("Cache-Control","no-store")])
+    if path == "/health":
+        try:
+            with connect() as db:
+                db.execute("SELECT 1")
+        except psycopg.Error:
+            return result(503,{"ok":False})
+        return result(200,{"ok":True})
+    if path == "/admin" or path.startswith("/admin/"):
+        return admin.handle(path,environ,send,ORIGIN)
     if path in ("/api/leads","/api/events"):
         if method != "POST":
             return result(405,{})
         if environ.get("HTTP_ORIGIN") not in (None,ORIGIN):
             return result(403,{})
-        if environ.get("CONTENT_TYPE","").split(";")[0] != "application/json":
+        native_form = path == "/api/leads" and environ.get("CONTENT_TYPE","").split(";")[0] == "application/x-www-form-urlencoded"
+        if not native_form and environ.get("CONTENT_TYPE","").split(";")[0] != "application/json":
             return result(415,{})
         try:
             length = int(environ.get("CONTENT_LENGTH") or 0)
             if not 0 < length <= 16384:
                 return result(413,{})
-            data = json.loads(environ["wsgi.input"].read(length))
+            body = environ["wsgi.input"].read(length)
+            if native_form:
+                fields = parse_qs(body.decode(),max_num_fields=32)
+                data = {k:(values if k=="types" else values[-1]) for k,values in fields.items()}
+            else:
+                data = json.loads(body)
             if not isinstance(data,dict):
                 return result(400,{})
-            return result(*api(path,data))
+            code, response = api(path,data)
+            if native_form:
+                message = "Заявка принята" if code==200 else "Проверьте контакт и ответы"
+                return send(code,admin.page(message,'<p><a href="/#early">Вернуться на главную</a></p>'),"text/html; charset=utf-8",[("Cache-Control","no-store")])
+            return result(code,response)
         except (ValueError,UnicodeError):
             return result(400,{})
-        except sqlite3.Error:
+        except psycopg.Error:
             return result(503,{"error":"storage_unavailable"})
     if method not in ("GET","HEAD"):
         return result(405,{})
     if path in PAGES or path in LEGAL:
-        return send(200,render(path,ORIGIN,MODE,LEGAL_DIR),"text/html; charset=utf-8")
+        return send(200,render(path,ORIGIN,MODE,LEGAL_DIR,DEADLINE),"text/html; charset=utf-8",[("Cache-Control","no-cache")])
     if path.endswith("/index.html"):
         route = path.removesuffix("index.html")
         if route in PAGES or route in LEGAL:
-            return send(200,render(route,ORIGIN,MODE,LEGAL_DIR),"text/html; charset=utf-8")
+            return send(200,render(route,ORIGIN,MODE,LEGAL_DIR,DEADLINE),"text/html; charset=utf-8",[("Cache-Control","no-cache")])
     if path+"/" in PAGES+list(LEGAL):
         query = environ.get("QUERY_STRING","")
         return send(308,b"","text/plain",[("Location",path+"/"+("?"+query if query else ""))])
@@ -129,11 +134,11 @@ def application(environ,start_response):
 
 def report(days):
     after = (datetime.now(timezone.utc)-timedelta(days=days)).isoformat(timespec="seconds")
-    with closing(sqlite3.connect(DB)) as db:
+    with connect() as db:
         rows = db.execute("""SELECT source,SUM(visit),SUM(cta),SUM(leads),SUM(qualified) FROM (
-          SELECT source,event='visit' AS visit,event='cta' AS cta,0 AS leads,0 AS qualified FROM events WHERE created>=?
-          UNION ALL SELECT source,0,0,1,qualified FROM leads WHERE created>=?
-          ) GROUP BY source""",(after,after)).fetchall()
+          SELECT source,(event='visit')::int AS visit,(event='cta')::int AS cta,0 AS leads,0 AS qualified FROM events WHERE created>=%s
+          UNION ALL SELECT source,0,0,1,qualified FROM leads WHERE created>=%s
+          ) AS activity GROUP BY source""",(after,after)).fetchall()
     print("Метки | Визиты | Нажали CTA | Заявки | Квалифицированные")
     for row in rows:
         print(" | ".join(map(str,row)))
@@ -144,7 +149,7 @@ class QuietLog(WSGIRequestHandler):
         pass
 
 
-initialize()
+DEADLINE = launch_deadline()
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("action",choices=["serve","report","review","qualify"],nargs="?",default="serve")
@@ -158,9 +163,9 @@ if __name__ == "__main__":
     elif args.action == "report":
         report(args.days)
     else:
-        with closing(sqlite3.connect(DB)) as db, db:
+        with connect() as db:
             if args.action == "review":
                 for row in db.execute("SELECT id,created,contact,project,ready,qualified FROM leads ORDER BY id DESC"):
-                    print(json.dumps(row,ensure_ascii=False))
-            elif not db.execute("UPDATE leads SET qualified=1 WHERE id=? AND ready='yes'",(args.id,)).rowcount:
+                    print(json.dumps(row,ensure_ascii=False,default=str))
+            elif not db.execute("UPDATE leads SET qualified=1 WHERE id=%s AND ready='yes'",(args.id,)).rowcount:
                 parser.error("Укажите ID заявки с готовым проектом")

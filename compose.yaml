@@ -1,0 +1,47 @@
+name: prompthost
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: prompthost
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      PH_APP_PASSWORD: ${PH_APP_PASSWORD:?Set PH_APP_PASSWORD in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./postgres-init.sql:/docker-entrypoint-initdb.d/10-app.sql:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "prompthost"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+  web:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      ADMIN_LOGIN: ${ADMIN_LOGIN:?Set ADMIN_LOGIN in .env}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Set ADMIN_PASSWORD in .env}
+      PH_ORIGIN: ${PH_ORIGIN:-http://localhost:8780}
+      PH_MODE: ${PH_MODE:-local}
+      PH_OPERATOR: ${PH_OPERATOR:-}
+      PH_PRIVACY_EMAIL: ${PH_PRIVACY_EMAIL:-}
+      PH_CONSENT_VERSION: ${PH_CONSENT_VERSION:-v2}
+      PH_LEGAL_DIR: ${PH_LEGAL_DIR:-}
+      PGHOST: db
+      PGDATABASE: prompthost
+      PGUSER: prompthost_app
+      PGPASSWORD: ${PH_APP_PASSWORD:?Set PH_APP_PASSWORD in .env}
+    ports:
+      - "${PH_BIND:-127.0.0.1}:${PH_PORT:-8780}:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health',timeout=3).read()"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+volumes:
+  pgdata:
+    name: ${PH_PG_VOLUME_NAME:-prompthost_pgdata}
