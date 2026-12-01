@@ -169,7 +169,7 @@
 .project-stories article:nth-child(even) .project-visual { background: #d9dece; }
 .project-stories article:last-child .project-visual { background: #ead9c5; }
 .project-visual img { display: block; width: 100%; height: auto; border-radius: 2px; }
-.projects-access { display: inline-flex; align-items: center; gap: .85em; min-height: 44px; color: var(--brick); font-weight: 590; }
+.projects-access { display: inline-flex; align-items: center; min-height: 44px; color: var(--brick); font-weight: 590; }
 
 .access-section { background: #ebe7d9; }
 .access-grid, .guides-section, .faq { display: grid; grid-template-columns: minmax(0, .83fr) minmax(0, 1.17fr); gap: clamp(34px, 8vw, 120px); }
@@ -198,11 +198,10 @@
 .consent input { margin-top: 2px; }
 .form-status:not(:empty) { margin-top: 12px; font-weight: 580; }
 
-.guide-links a { display: flex; align-items: center; gap: 16px; padding: 18px 0; border-top: 1px solid var(--line); text-decoration: none; font-size: 1.4rem; font-weight: 550; }
+.guide-links a { display: block; padding: 18px 0; border-top: 1px solid var(--line); text-decoration: none; font-size: 1.4rem; font-weight: 550; }
 .guide-links a:last-child { border-bottom: 1px solid var(--line); }
 .guide-links a:hover span { color: var(--brick); }
 .guide-links small { display: block; color: var(--muted); font-size: .85rem; font-weight: 400; }
-.guide-links b { margin-left: auto; color: var(--brick); font-weight: normal; }
 .faq, .foot { border-top: 1px solid var(--line); }
 .faq details { border-bottom: 1px solid var(--line); padding-block: 14px; }
 .faq details:first-child { padding-top: 0; }
