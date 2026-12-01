@@ -53,7 +53,8 @@
 .topbar nav { gap: clamp(15px, 2.4vw, 36px); font-size: .89rem; }
 .topbar nav a { text-decoration: none; }
 .topbar nav a:hover, .foot > a:hover { text-decoration: underline; }
-.nav-access { gap: .8em; border: 1px solid var(--ink); padding: 8px 12px; border-radius: 3px; }
+.nav-access { gap: .8em; border: 1px solid var(--ink); padding: 8px 12px; border-radius: 3px; white-space: nowrap; }
+.cta-arrow { flex: none; width: .85em; height: .85em; fill: none; stroke: currentColor; stroke-width: 1.6; }
 
 .hero {
   display: grid;
@@ -63,9 +64,7 @@
   column-gap: clamp(24px, 4vw, 70px);
   padding-block: clamp(40px, 4.8vw, 74px);
 }
-.hero-title { grid-area: title; align-self: end; }
-.hero h1 { font-size: clamp(3.05rem, 5.55vw, 5.5rem); line-height: .97; font-weight: 595; }
-.mobile-summary { display: none; }
+.hero h1 { grid-area: title; align-self: end; font-size: clamp(3.05rem, 5.55vw, 5.5rem); line-height: .97; font-weight: 595; }
 .hero h1 em { display: inline-block; font: italic 425 .94em/1.12 var(--serif); color: var(--brick); letter-spacing: -.055em; }
 .hero-intro { grid-area: intro; align-self: center; padding-block: 20px; max-width: 46ch; }
 .lead { line-height: 1.5; color: var(--muted); }
@@ -223,10 +222,10 @@
 @media (max-width: 740px) {
   .topbar { min-height: 58px; }
   .topbar nav a:not(.nav-access) { display: none; }
-  .nav-access { min-height: 38px; }
+  .nav-access { min-height: 44px; }
+  .cta-arrow { display: none; }
   .hero { grid-template-columns: 1fr; grid-template-areas: "title" "offer" "demo" "intro"; gap: 19px; padding-block: 25px 32px; }
   .hero h1 { font-size: clamp(2.75rem, 10.7vw, 4.4rem); }
-  .mobile-summary { display: block; margin-top: 10px; font-size: .97rem; color: var(--muted); }
   .hero-offer { gap: 7px 13px; }
   .trial { font-size: .77rem; }
   .hero-intro { padding: 0; max-width: 57ch; }
@@ -253,6 +252,11 @@
   .countdown { margin-top: 20px; }
   .foot { flex-wrap: wrap; gap: 12px 20px; }
   .foot .brand { flex-basis: 100%; }
+}
+@media (max-width: 480px) {
+  .hero-offer { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .hero-price { grid-row: 1; }
+  .hero-offer .button { width: 100%; }
 }
 @media (max-width: 370px) {
   .hero h1 { font-size: 2.65rem; }
