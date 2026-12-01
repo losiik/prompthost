@@ -4,7 +4,7 @@
 
 ## Запуск через Docker
 
-Запускайте команды из каталога `prompthost`, в котором лежит `compose.yaml`. Нужны Docker Engine и Docker Compose.
+Запускайте команды из корня проекта, где лежит `compose.yaml`. Нужны Docker Engine и Docker Compose.
 
 1. На новой машине скопируйте `.env.example` в `.env`. Задайте `ADMIN_LOGIN`, `ADMIN_PASSWORD` и два независимых пароля базы — `PH_APP_PASSWORD` для приложения и `POSTGRES_PASSWORD` для администратора PostgreSQL. Для текущей рабочей копии файл уже создан с индивидуальным паролем. Он исключён из Git и из сборки образа.
 2. Выполните `docker compose up -d --build --wait`.
