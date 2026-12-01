@@ -48,11 +48,12 @@ def inbox(db, query):
         answers = json.loads(row["profile"] or "{}")
         kinds = ", ".join(QUESTIONS["types"][1].get(x,x) for x in answers.get("types",[]))
         source = json.loads(row["source"])
-        cells = (row["created"].astimezone(timezone.utc).strftime("%Y-%m-%d %H:%M"), row["contact"], kinds or row["project"],
+        contact = row["contact"] if row["contact"] != row["phone"] else "—"
+        cells = (row["created"].astimezone(timezone.utc).strftime("%Y-%m-%d %H:%M"), contact, row["phone"] or "—", kinds or row["project"],
                  QUESTIONS["first"][1].get(answers.get("first"),"—"), QUESTIONS["role"][1].get(answers.get("role"),"—"),
                  QUESTIONS["ready"][1].get(row["ready"],"—"), " · ".join(source.get(k,"") for k in ("utm_source","utm_content") if source.get(k)) or "Прямой заход")
         rows.append("<tr>"+"".join(f"<td>{escape(value)}</td>" for value in cells)+"</tr>")
-    headings = ("Дата (UTC)","Контакт","Проект","Первый проект","Занятие","Готовность","Источник")
+    headings = ("Дата (UTC)","Email / Telegram","Телефон","Проект","Первый проект","Занятие","Готовность","Источник")
     table = ('<div class="inbox-scroll"><table><thead><tr>'+"".join("<th>"+h+"</th>" for h in headings)+
              "</tr></thead><tbody>"+"".join(rows)+"</tbody></table></div>") if rows else "<p>Здесь появится первая заявка.</p>"
     links = []
@@ -64,7 +65,7 @@ def inbox(db, query):
     return page("Заявки",toolbar+table+'<nav class="admin-pages">'+" ".join(links)+"</nav>")
 
 
-def handle(path, environ, send, origin):
+def handle(path, environ, send, origin, post_origins):
     private = [("Cache-Control","no-store"),("X-Robots-Tag","noindex"),("X-Frame-Options","DENY")]
     def respond(status, content="", extra=()):
         return send(status,content,"text/html; charset=utf-8",[*private,*extra])
@@ -75,7 +76,7 @@ def handle(path, environ, send, origin):
     if not login or not password:
         return respond(503,page("Вход недоступен","<p>Задайте логин и пароль администратора в окружении сервера.</p>"))
     method = environ["REQUEST_METHOD"]
-    if method == "POST" and environ.get("HTTP_ORIGIN") not in (None,origin):
+    if method == "POST" and environ.get("HTTP_ORIGIN") not in post_origins:
         return respond(403)
     now = int(time.time())
     cookie = SimpleCookie()

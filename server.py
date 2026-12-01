@@ -13,12 +13,17 @@ from wsgiref.simple_server import WSGIRequestHandler, make_server
 
 from site_pages import PUBLIC, PAGES, LEGAL, render, robots, sitemap
 import admin
-from survey import validate
+from survey import normalize_phone, validate
 from storage import connect, launch_deadline
 
 MODE = os.getenv("PH_MODE", "local")
 PORT = int(os.getenv("PORT", "8765"))
 ORIGIN = os.getenv("PH_ORIGIN", f"http://127.0.0.1:{PORT}").rstrip("/")
+POST_ORIGINS = {None, ORIGIN}
+origin_url = urlsplit(ORIGIN)
+if MODE == "local" and origin_url.hostname in {"127.0.0.1", "localhost"}:
+    port_suffix = f":{origin_url.port}" if origin_url.port else ""
+    POST_ORIGINS.update(f"{origin_url.scheme}://{host}{port_suffix}" for host in ("127.0.0.1", "localhost"))
 LEGAL_DIR = os.getenv("PH_LEGAL_DIR")
 CONTACT = re.compile(r"(?:[^\s@]+@[^\s@]+\.[^\s@]+|@[a-zA-Z][a-zA-Z0-9_]{4,31})")
 UTM = ("utm_source","utm_medium","utm_campaign","utm_content","utm_term")
@@ -42,16 +47,22 @@ def api(path, data):
     source = attribution(data)
     if path == "/api/leads":
         contact = data.get("contact","").strip() if isinstance(data.get("contact"),str) else ""
+        phone = normalize_phone(data.get("phone", ""))
         errors = validate(data)
-        if len(contact)>160 or not CONTACT.fullmatch(contact):
+        if phone is None:
+            errors["phone"] = "Проверьте номер. Например, +7 999 123-45-67."
+        if contact and (len(contact)>160 or not CONTACT.fullmatch(contact)):
             errors["contact"] = "Введите email или имя в Telegram с @."
+        elif not contact and phone == "":
+            errors["contact"] = "Оставьте email, имя в Telegram или номер телефона."
         if errors or data.get("consent")!="yes":
             return 422, {"fields":errors}
         profile = {"types":list(dict.fromkeys(data["types"])), "first":data["first"], "role":data["role"]}
         with connect() as db:
-            db.execute("""INSERT INTO leads(created,contact,project,ready,consent_version,source,profile)
-                       VALUES(%s,%s,%s,%s,%s,%s,%s) ON CONFLICT(lower(contact)) DO NOTHING""",
-                       (now,contact.lower(),"",data["ready"],os.getenv("PH_CONSENT_VERSION","v2"),source,json.dumps(profile)))
+            db.execute("""INSERT INTO leads(created,contact,phone,project,ready,consent_version,source,profile)
+                       VALUES(%s,%s,%s,%s,%s,%s,%s,%s) ON CONFLICT(lower(contact)) DO NOTHING""",
+                       (now,contact.lower() or phone,phone or None,"",data["ready"],
+                        os.getenv("PH_CONSENT_VERSION","v3"),source,json.dumps(profile)))
     else:
         visit = data.get("visit")
         event = data.get("event")
@@ -80,11 +91,11 @@ def application(environ,start_response):
             return result(503,{"ok":False})
         return result(200,{"ok":True})
     if path == "/admin" or path.startswith("/admin/"):
-        return admin.handle(path,environ,send,ORIGIN)
+        return admin.handle(path,environ,send,ORIGIN,POST_ORIGINS)
     if path in ("/api/leads","/api/events"):
         if method != "POST":
             return result(405,{})
-        if environ.get("HTTP_ORIGIN") not in (None,ORIGIN):
+        if environ.get("HTTP_ORIGIN") not in POST_ORIGINS:
             return result(403,{})
         native_form = path == "/api/leads" and environ.get("CONTENT_TYPE","").split(";")[0] == "application/x-www-form-urlencoded"
         if not native_form and environ.get("CONTENT_TYPE","").split(";")[0] != "application/json":
@@ -165,7 +176,7 @@ if __name__ == "__main__":
     else:
         with connect() as db:
             if args.action == "review":
-                for row in db.execute("SELECT id,created,contact,project,ready,qualified FROM leads ORDER BY id DESC"):
+                for row in db.execute("SELECT id,created,contact,project,ready,qualified,phone FROM leads ORDER BY id DESC"):
                     print(json.dumps(row,ensure_ascii=False,default=str))
             elif not db.execute("UPDATE leads SET qualified=1 WHERE id=%s AND ready='yes'",(args.id,)).rowcount:
                 parser.error("Укажите ID заявки с готовым проектом")

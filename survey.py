@@ -1,5 +1,25 @@
 """The choices used by the form, request validation and operator view."""
 from html import escape
+import re
+
+
+def normalize_phone(value):
+    """Accept international numbers and the usual Russian national formats."""
+    if not isinstance(value, str) or len(value) > 40:
+        return None
+    value = value.strip()
+    if not value:
+        return ""
+    if not re.fullmatch(r"\+?[0-9 ()\-]+", value):
+        return None
+    digits = re.sub(r"[^0-9]", "", value)
+    if value.startswith("+"):
+        return "+" + digits if re.fullmatch(r"[1-9][0-9]{6,14}", digits) else None
+    if len(digits) == 11 and digits[0] in "78":
+        return "+7" + digits[1:]
+    if len(digits) == 10:
+        return "+7" + digits
+    return None
 
 QUESTIONS = {
     "types": ("Что хотите разместить?", {

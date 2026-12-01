@@ -24,9 +24,9 @@ def legal_page(path, legal_dir):
         purpose = "регистрации на ранний доступ, приглашения к запуску и анализа спроса на хостинг"
         contact = f"<p>По вопросам обработки и отзыва согласия напишите на {email}.</p>" if email else ""
         if path=="/consent/":
-            body = f"<p>Отмечая согласие, я разрешаю оператору ({operator}) собирать и хранить мой контакт, ответы анкеты и источник перехода для {purpose}.</p><p>Согласие действует до достижения этих целей или его отзыва.</p>{contact}"
+            body = f"<p>Отмечая согласие, я разрешаю оператору ({operator}) собирать и хранить указанные мной контактные данные (email, имя в Telegram или номер телефона), ответы анкеты и источник перехода для {purpose}.</p><p>Согласие действует до достижения этих целей или его отзыва.</p>{contact}"
         else:
-            body = f"<p>Оператор — {operator}. Для {purpose} в базе сохраняются ваш email или Telegram, ответы анкеты, источник перехода, дата заявки и версия согласия.</p><p>Доступ к списку заявок есть у администратора. Данные хранятся до достижения указанных целей либо отзыва согласия.</p>{contact}"
+            body = f"<p>Оператор — {operator}. Для {purpose} в базе сохраняются указанные вами контактные данные (email, имя в Telegram или номер телефона), ответы анкеты, источник перехода, дата заявки и версия согласия.</p><p>Доступ к списку заявок есть у администратора. Данные хранятся до достижения указанных целей либо отзыва согласия.</p>{contact}"
     return f'''<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{name} — PromptHost</title><meta name="description" content="{name} для участников раннего доступа PromptHost."><link rel="stylesheet" href="/assets/site.css"></head><body><header class="wrap topbar"><a class="brand" href="/"><i class="brand-mark"></i>PromptHost</a><a href="/#early">К форме заявки</a></header><main class="wrap legal"><h1>{name}</h1>{body}</main></body></html>'''
 
 

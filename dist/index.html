@@ -4,44 +4,46 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>PromptHost — хостинг для приложений, созданных с ИИ</title>
   <meta name="description" content="Опубликуйте приложение из чата с ИИ за 5 минут. Через MCP агент развернёт проект и подключит домен с HTTPS. Хостинг от 300 ₽ в месяц. Принимаем заявки на ранний доступ.">
-  <link rel="icon" href="/assets/mark.svg"><link rel="stylesheet" href="/assets/site.css"><script defer src="/assets/site.js"></script>
+  <link rel="icon" href="/assets/mark.svg"><link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/landing.css"><script defer src="/assets/site.js"></script>
 <link rel="canonical" href="https://prompthost-early-access.klosepsergey123.chatgpt.site/">
 <meta property="og:type" content="website"><meta property="og:locale" content="ru_RU"><meta property="og:site_name" content="PromptHost">
 <meta property="og:title" content="PromptHost — хостинг для приложений, созданных с ИИ"><meta property="og:description" content="Опубликуйте приложение из чата с ИИ за 5 минут. Через MCP агент развернёт проект и подключит домен с HTTPS. Хостинг от 300 ₽ в месяц. Принимаем заявки на ранний доступ."><meta property="og:url" content="https://prompthost-early-access.klosepsergey123.chatgpt.site/"><meta property="og:image" content="https://prompthost-early-access.klosepsergey123.chatgpt.site/assets/social.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="robots" content="noindex,follow"></head>
-<body>
+<body class="landing">
 <a class="skip" href="#main">К содержанию</a>
 <header class="wrap topbar">
   <a class="brand" href="/" aria-label="PromptHost — главная"><i class="brand-mark" aria-hidden="true"></i>PromptHost</a>
-  <nav aria-label="Основная навигация"><a href="#how">Как работает</a><a href="#guides">Инструкции</a><a class="nav-access" href="#early">Ранний доступ</a></nav>
+  <nav aria-label="Основная навигация"><a href="#how">Как работает</a><a href="#projects">Что разместить</a><a href="#guides">Инструкции</a><a class="nav-access" href="#early">Ранний доступ <span aria-hidden="true">↗</span></a></nav>
 </header>
 <main id="main">
  <section class="wrap hero">
-  <div class="hero-copy">
-    <p class="eyebrow release"><span aria-hidden="true"></span>Готовим запуск</p>
-    <h1>Опубликуйте<br>приложение<br><em>за 5 минут</em></h1>
+  <div class="hero-title">
+   <h1>Опубликуйте<br>приложение<br><em>за 5 минут</em></h1>
+   <p class="mobile-summary">Из чата с ИИ — на свой домен.</p>
+  </div>
+  <div class="hero-intro">
     <p class="lead">Создали свой проект с ИИ, но не знаете, как разместить его в интернете?</p>
     <p class="lead">С PromptHost MCP ваше приложение появится в интернете со своим доменом. Вам останется только отправить ссылку первым клиентам.</p>
-    <p class="hero-price"><strong>от 300 ₽<small> в месяц</small></strong></p>
-    <a class="button primary" href="#early">Оставить заявку</a>
-    <p class="trial"><strong>14 дней бесплатно</strong> с первой публикации для участников раннего доступа.</p>
+  </div>
+  <div class="hero-offer">
+    <a class="button primary" href="#early">Оставить заявку <span aria-hidden="true">↗</span></a>
+    <p class="hero-price"><strong>от 300 ₽</strong> в месяц</p>
+    <p class="trial">Первые 14 дней бесплатно по раннему доступу.</p>
   </div>
   <figure class="hero-art" aria-label="Пример публикации каталога керамики">
    <div class="artboard" data-stage="0">
-    <div class="blueprint" aria-hidden="true"></div>
     <div class="catalog">
      <div class="browser-chrome"><span class="window-dots" aria-hidden="true"><b></b><b></b><b></b></span><span class="address" data-address>Локальный просмотр</span></div>
-     <div class="catalog-brand"><span>Кружок<span class="studio-dot">.</span></span><small>СТУДИЯ КЕРАМИКИ</small></div>
+     <div class="catalog-brand"><span>Кружок<span class="studio-dot">.</span></span><small>Студия керамики</small></div>
      <img class="catalog-img" src="/assets/ceramics.webp" width="720" height="460" alt="Керамические сосуды ручной работы в примере каталога «Кружок»" fetchpriority="high">
-     <div class="catalog-bottom"><span>Коллекция «Земля»</span><small>КАМЕННАЯ КЕРАМИКА</small></div>
     </div>
     <div class="agent-console">
       <div class="console-head"><span><i class="prompt-glyph" aria-hidden="true">❯_</i> Чат с агентом</span><span data-stage-label>1 / 3 · Запрос</span></div>
       <div class="console-body"><div aria-live="polite">
        <div data-scene data-label="Запрос" data-action="Отправить запрос">
-        <p class="speaker">Вы</p><p class="command">Я собрал каталог керамики. Опубликуй его, чтобы я мог отправить ссылку заказчику.</p>
+        <p class="speaker">Вы</p><p class="command">Опубликуй каталог. Хочу отправить ссылку заказчику.</p>
        </div>
        <div data-scene data-label="Условия" data-action="Подтвердить публикацию" hidden>
-        <p class="speaker">Агент</p><p class="command">Каталог готов к запуску. Загружу страницу и фотографии на сервер, подключу домен и включу HTTPS.</p>
+        <p class="speaker">Агент</p><p class="command">Загружу каталог и подключу домен с HTTPS. Подтверждаете стоимость?</p>
         <dl class="demo-terms"><div><dt>Первые 14 дней</dt><dd>0 ₽</dd></div><div><dt>Дальше за этот каталог</dt><dd>300 ₽/мес.</dd></div></dl>
        </div>
        <div data-scene data-label="Ссылка" data-action="Повторить пример" hidden>
@@ -51,7 +53,7 @@
       </div><button type="button" class="demo-action" data-next>Отправить запрос</button></div>
     </div>
    </div>
-   <figcaption><div class="frame-controls" role="group" aria-label="Шаг примера"><button type="button" data-frame="0" aria-pressed="true" aria-label="Шаг 1. Запрос">1</button><button type="button" data-frame="1" aria-pressed="false" aria-label="Шаг 2. Подтверждение">2</button><button type="button" data-frame="2" aria-pressed="false" aria-label="Шаг 3. Ссылка">3</button></div></figcaption>
+   <figcaption><div class="frame-controls" role="group" aria-label="Шаги демонстрации"><button type="button" data-frame="0" aria-pressed="true"><span>01</span> Запрос</button><button type="button" data-frame="1" aria-pressed="false"><span>02</span> Условия</button><button type="button" data-frame="2" aria-pressed="false"><span>03</span> Ссылка</button></div></figcaption>
   </figure>
  </section>
  <section id="how" class="steps-section"><div class="wrap">
@@ -62,20 +64,49 @@
    <li><div class="step-graphic link-graphic" aria-hidden="true"><span>https://</span><b>kruzhok.example</b></div><p class="step-num">03 / Публикация</p><h3>Отправьте ссылку клиенту</h3><p>Агент через PromptHost соберёт приложение, запустит его на сервере и подключит домен с HTTPS. Готовая ссылка появится в чате.</p></li>
   </ol>
  </div></section>
- <section id="projects" class="wrap projects-section">
-  <h2>Что можно разместить</h2>
+ <section id="projects" class="wrap projects-section" aria-labelledby="projects-title">
+  <h2 id="projects-title">Что можно разместить</h2>
   <div class="project-stories">
-   <article><img src="/assets/project-landing.webp" width="896" height="504" loading="lazy" alt="Опубликованный лендинг керамической мастерской"><h3>Сайты и лендинги</h3><p>Опубликуйте каталог мастерской, портфолио или страницу курса. Добавьте ссылку в Telegram и отправьте первым покупателям.</p><p class="project-price">Хостинг от 300 ₽ в месяц</p></article>
-   <article><img src="/assets/project-bot.webp" width="896" height="504" loading="lazy" alt="Telegram-бот принимает запись на занятие"><h3>Telegram-боты</h3><p>Запустите бота для записи на занятия. Ученик выберет время и получит подтверждение в Telegram, даже когда ваш ноутбук выключен.</p></article>
-   <article><img src="/assets/project-saas.webp" width="896" height="504" loading="lazy" alt="Рабочий экран SaaS-сервиса для учёта заказов"><h3>SaaS и веб-приложения</h3><p>Выложите сервис учёта заказов с личными кабинетами. Сотрудники зайдут по ссылке, откроют общий список и увидят, какие заказы пора отправлять.</p></article>
+   <article>
+    <div class="project-copy">
+     <h3>Сайты и лендинги</h3>
+     <p class="project-outcome">На своём домене</p>
+     <p class="project-example">Собрали каталог мастерской, портфолио или страницу курса? Попросите агента опубликовать сайт и отправьте ссылку первым клиентам.</p>
+     <ul class="project-facts"><li>Домен с HTTPS</li><li>Хостинг от 300 ₽ в месяц</li></ul>
+    </div>
+    <div class="project-visual"><img src="/assets/project-landing.webp" width="896" height="504" loading="lazy" alt="Сайт мастерской «Глина» с коллекцией керамики"></div>
+   </article>
+   <article>
+    <div class="project-copy">
+     <h3>Telegram-боты</h3>
+     <p class="project-outcome">Даже с закрытым ноутбуком</p>
+     <p class="project-example">Бот для записи на занятия работает на сервере. Ученик открывает привычный чат, выбирает свободное время и получает подтверждение.</p>
+    </div>
+    <div class="project-visual"><img src="/assets/project-bot.webp" width="896" height="504" loading="lazy" alt="Бот в Telegram предлагает выбрать время занятия"></div>
+   </article>
+   <article>
+    <div class="project-copy">
+     <h3>SaaS и веб-приложения</h3>
+     <p class="project-outcome">Один сервис для всей команды</p>
+     <p class="project-example">Собрали сервис учёта заказов? После публикации сотрудники смогут войти в свои кабинеты из браузера и увидеть, какие заказы пора отправлять.</p>
+    </div>
+    <div class="project-visual"><img src="/assets/project-saas.webp" width="896" height="504" loading="lazy" alt="Список заказов со статусами в веб-приложении"></div>
+   </article>
   </div>
+  <a class="projects-access" href="#early">Получить ранний доступ <span aria-hidden="true">↓</span></a>
  </section>
  <section id="early" class="access-section"><div class="wrap access-grid">
-  <div><h2>Ранний доступ</h2><p>Оставьте контакт и отметьте, что вы собираете. В день запуска напишем, как опубликовать проект.</p>
-   <div class="countdown" data-deadline="0" data-now="1795826121"><p data-countdown-label>До запуска PromptHost</p><div class="countdown-digits" role="timer"><span><b data-unit>15</b>дней</span><span><b data-unit>00</b>часов</span><span><b data-unit>00</b>минут</span><span><b data-unit>00</b>секунд</span></div></div>
+  <div><h2>Ранний доступ</h2><p>Оставьте контакт и отметьте, что вы собираете. В день запуска расскажем, как опубликовать ваш проект.</p>
+   <div class="countdown" data-deadline="0" data-now="1796144254"><p data-countdown-label>До запуска PromptHost</p><div class="countdown-digits" role="timer"><span><b data-unit>15</b>дней</span><span><b data-unit>00</b>часов</span><span><b data-unit>00</b>минут</span><span><b data-unit>00</b>секунд</span></div></div>
    <p class="offer"><strong>14 дней</strong> бесплатного хостинга за заявку до запуска. После запуска пробный период составит 7 дней.</p></div>
   <form id="lead-form" action="/api/leads" method="post">
-   <label for="contact">Email или имя в Telegram</label><input id="contact" name="contact" required maxlength="160" placeholder="you@example.com или @username" aria-describedby="contact-error"><small class="error" id="contact-error"></small>
+   <div class="contact-fields" role="group" aria-labelledby="contact-title"><h3 id="contact-title">Как с вами связаться?</h3>
+    <p id="contact-hint">Достаточно одного способа связи.</p>
+    <div class="contact-inputs">
+     <div><label for="contact">Email или Telegram</label><input id="contact" name="contact" maxlength="160" placeholder="Email или @username" autocapitalize="none" spellcheck="false" aria-describedby="contact-hint contact-error"><small class="error" id="contact-error"></small></div>
+     <div><label for="phone">Номер телефона</label><input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="40" placeholder="+7 999 123-45-67" aria-describedby="contact-hint phone-error"><small class="error" id="phone-error"></small></div>
+    </div>
+   </div>
    <fieldset class="survey-group"><legend>Что хотите разместить?</legend><small>Можно выбрать несколько</small><div class="survey-options"><label><input type="checkbox" name="types" value="landing" > Сайт или лендинг</label><label><input type="checkbox" name="types" value="bot" > Telegram-бот</label><label><input type="checkbox" name="types" value="saas" > SaaS или веб-приложение</label><label><input type="checkbox" name="types" value="other" > Другое</label></div><small class="error" id="types-error"></small></fieldset>
 <fieldset class="survey-group"><legend>Это ваш первый проект с ИИ?</legend><div class="survey-options"><label><input type="radio" name="first" value="yes" required> Да, первый</label><label><input type="radio" name="first" value="no" required> Уже делал проекты</label></div><small class="error" id="first-error"></small></fieldset>
 <fieldset class="survey-group"><legend>Чем вы занимаетесь?</legend><div class="survey-options"><label><input type="radio" name="role" value="business" required> Предпринимательство</label><label><input type="radio" name="role" value="development" required> Разработка</label><label><input type="radio" name="role" value="design" required> Дизайн</label><label><input type="radio" name="role" value="product" required> Продукт или маркетинг</label><label><input type="radio" name="role" value="education" required> Учёба или преподавание</label><label><input type="radio" name="role" value="other" required> Другое</label></div><small class="error" id="role-error"></small></fieldset>
@@ -86,7 +117,7 @@
   </form>
  </div></section>
  <section class="wrap guides-section" id="guides"><div><h2>Как подключить MCP к своему агенту</h2><p>Выберите приложение и пройдите настройку на открытом сервере документации OpenAI. Адрес MCP для публикации проектов пришлём участникам раннего доступа при запуске.</p></div>
- <div class="guide-links"><a href="/guides/mcp-cursor/index.html"><i aria-hidden="true">Cu</i><span>Cursor<small>В редакторе на компьютере</small></span><b aria-hidden="true">↗</b></a><a href="/guides/mcp-claude-code/index.html"><i aria-hidden="true">Cl</i><span>Claude Code<small>В приложении Claude и в терминале</small></span><b aria-hidden="true">↗</b></a><a href="/guides/mcp-codex/index.html"><i aria-hidden="true">Co</i><span>Codex<small>В приложении Codex и в терминале</small></span><b aria-hidden="true">↗</b></a></div>
+ <div class="guide-links"><a href="/guides/mcp-cursor/index.html"><span>Cursor<small>В редакторе на компьютере</small></span><b aria-hidden="true">↗</b></a><a href="/guides/mcp-claude-code/index.html"><span>Claude Code<small>В приложении Claude и в терминале</small></span><b aria-hidden="true">↗</b></a><a href="/guides/mcp-codex/index.html"><span>Codex<small>В приложении Codex и в терминале</small></span><b aria-hidden="true">↗</b></a></div>
  </section>
  <section class="wrap faq"><h2>Короткие ответы</h2><div>
  <details open><summary>Сколько стоит хостинг?</summary><p>Хостинг лендинга — от 300 ₽ в месяц. Для бота или SaaS цена зависит от памяти, нагрузки и базы данных. Точную стоимость агент покажет в чате перед публикацией. Запуск — после вашего подтверждения.</p></details>

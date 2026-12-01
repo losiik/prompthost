@@ -75,6 +75,10 @@ if (form) {
     event.target.removeAttribute("aria-invalid");
     const error = document.getElementById(event.target.name + "-error");
     if (error) error.textContent = "";
+    if (event.target.name === "phone" && !form.elements.contact.value.trim()) {
+      form.elements.contact.removeAttribute("aria-invalid");
+      document.getElementById("contact-error").textContent = "";
+    }
     status.textContent = "";
   });
   form.addEventListener("submit",async event => {
@@ -83,7 +87,12 @@ if (form) {
     const data = Object.fromEntries(answers);
     data.types = answers.getAll("types");
     const errors = {};
-    if (!/^(?:[^\s@]+@[^\s@]+\.[^\s@]+|@[a-zA-Z][a-zA-Z0-9_]{4,31})$/.test(data.contact.trim())) errors.contact = "Укажите email или Telegram в формате @username.";
+    const contact = data.contact.trim();
+    if (!contact && !data.phone.trim()) {
+      errors.contact = "Оставьте email, имя в Telegram или номер телефона.";
+    } else if (contact && !/^(?:[^\s@]+@[^\s@]+\.[^\s@]+|@[a-zA-Z][a-zA-Z0-9_]{4,31})$/.test(contact)) {
+      errors.contact = "Укажите email или Telegram в формате @username.";
+    }
     if (!data.types.length) errors.types = "Выберите хотя бы один тип проекта.";
     function showErrors(fields) {
       Object.entries(fields).forEach(([name,message]) => {
@@ -104,9 +113,13 @@ if (form) {
     try {
       const response = await fetch(form.action,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...data,...attribution,visit})});
       const result = await response.json();
-      if (result.fields) showErrors(result.fields);
+      if (response.status === 422 && result.fields && Object.keys(result.fields).length) {
+        showErrors(result.fields);
+        status.textContent = "Проверьте отмеченные поля.";
+        return;
+      }
       if (!response.ok) throw new Error();
-      status.textContent = "Заявка принята. Напишем вам, когда откроем ранний доступ.";
+      status.textContent = "Заявка принята. Свяжемся с вами, когда откроем ранний доступ.";
       form.reset();
     } catch {
       status.textContent = "Не удалось отправить заявку. Проверьте поля и попробуйте ещё раз.";

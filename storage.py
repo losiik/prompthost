@@ -19,6 +19,7 @@ def prepare(db):
             ready text NOT NULL, consent_version text NOT NULL, source text NOT NULL,
             qualified integer NOT NULL DEFAULT 0, profile text
         );
+        ALTER TABLE leads ADD COLUMN IF NOT EXISTS phone text;
         CREATE UNIQUE INDEX IF NOT EXISTS leads_contact_ci ON leads(lower(contact));
         CREATE TABLE IF NOT EXISTS events (
             created timestamptz NOT NULL, visit text NOT NULL, event text NOT NULL,

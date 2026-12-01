@@ -28,7 +28,7 @@ services:
       PH_MODE: ${PH_MODE:-local}
       PH_OPERATOR: ${PH_OPERATOR:-}
       PH_PRIVACY_EMAIL: ${PH_PRIVACY_EMAIL:-}
-      PH_CONSENT_VERSION: ${PH_CONSENT_VERSION:-v2}
+      PH_CONSENT_VERSION: ${PH_CONSENT_VERSION:-v3}
       PH_LEGAL_DIR: ${PH_LEGAL_DIR:-}
       PGHOST: db
       PGDATABASE: prompthost
